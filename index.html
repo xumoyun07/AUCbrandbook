@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FAF9F7" />
+    <title>AUC One — ALFA University College, Subang Jaya</title>
+    <meta
+      name="description"
+      content="ALFA University College (Subang Jaya, Malaysia) — 62 MQA-accredited programmes across 8 schools, admissions, fees, research, and the unified AUC One institutional platform."
+    />
+    <meta property="og:title" content="AUC One — ALFA University College, Subang Jaya" />
+    <meta
+      property="og:description"
+      content="Explore 62 programmes across 8 schools at ALFA University College in USJ 1, Subang Jaya, and access the unified AUC One platform for applicants, students, agents, and staff."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" hreflang="en-MY" href="https://alfa.edu.my/?lang=en" />
+    <link rel="alternate" hreflang="ms-MY" href="https://alfa.edu.my/?lang=ms" />
+    <link rel="alternate" hreflang="x-default" href="https://alfa.edu.my/?lang=en" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollegeOrUniversity",
+        "name": "ALFA University College",
+        "alternateName": "AUC",
+        "slogan": "A Leader For All",
+        "url": "https://alfa.edu.my",
+        "telephone": "+603-5631-9208",
+        "email": "enquiry@alfa.edu.my",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Lot 13, Persiaran Kewajipan, USJ 1",
+          "addressLocality": "Subang Jaya",
+          "addressRegion": "Selangor",
+          "postalCode": "47600",
+          "addressCountry": "MY"
+        },
+        "numberOfStudents": 3276
+      }
+    </script>
+    <script>
+      (function () {
+        function cookieValue(name) {
+          var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+          return match ? decodeURIComponent(match[1]) : null;
+        }
+        try {
+          var storedTheme = cookieValue('auc_theme_choice');
+          if (storedTheme !== 'light' && storedTheme !== 'dark' && storedTheme !== 'system') {
+            storedTheme = window.localStorage.getItem('auc-theme');
+          }
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolvedTheme =
+            storedTheme === 'light' || storedTheme === 'dark'
+              ? storedTheme
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', resolvedTheme);
+          document.documentElement.style.colorScheme = resolvedTheme;
+          var themeColor = resolvedTheme === 'dark' ? '#121110' : '#FAF9F7';
+          var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+          if (metaThemeColor) {
+            metaThemeColor.setAttribute('content', themeColor);
+          }
+
+          var storedDensity = cookieValue('auc_density_choice');
+          if (storedDensity !== 'compact' && storedDensity !== 'comfortable') {
+            storedDensity = window.localStorage.getItem('auc-density');
+          }
+          var density = storedDensity === 'compact' || storedDensity === 'comfortable' ? storedDensity : 'comfortable';
+          document.documentElement.setAttribute('data-density', density);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-density', 'comfortable');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg-page)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent-solid)] selection:text-[var(--accent-contrast)]">
+    <div id="root"><!--app-html--></div>
+    <!--app-state-->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

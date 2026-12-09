@@ -1,0 +1,2039 @@
+import { withBase } from '../utils/basePath';
+
+export type StudyLevel = 'Foundation' | 'Certificate' | 'Diploma' | "Bachelor's" | "Master's" | 'PhD';
+export type StudyMode = 'On Campus' | 'Open & Distance Learning (ODL)' | 'Work-Based Learning';
+
+export interface School {
+  slug: string;
+  name: string;
+  nameMs: string;
+  shortName: string;
+  dean: string;
+  deanRole: string;
+  summary: string;
+  summaryMs: string;
+  heroPhoto?: string;
+  heroCaption: string;
+  heroAlt: string;
+  placeholderBrief?: string;
+  facilities: string[];
+  facultyMembers: Array<{ name: string; title: string; specialty: string }>;
+}
+
+export interface Programme {
+  slug: string;
+  title: string;
+  schoolSlug: string;
+  level: StudyLevel;
+  duration: string;
+  credits: number | null;
+  modes: StudyMode[];
+  intakes: string[];
+  mqaCode: string | null; // null renders explicitly as "To be confirmed"
+  feeMyrPerYear: number | null; // null renders explicitly as "To be confirmed"
+  feeUsdPerYear: number | null; // null renders explicitly as "To be confirmed"
+  depositMyr: number;
+  englishRequirement: string;
+  entryRoutes: string[];
+  semesters: Array<{ semester: string; modules: string[] }>;
+  careers: string[];
+  featured?: boolean;
+  photoSlot?: string;
+  photoCaption: string;
+  photoPlaceholder: string;
+}
+
+/** Programme shape safe for public rendering: no tuition, deposit or fee fields. */
+export type PublicProgramme = Omit<Programme, 'feeMyrPerYear' | 'feeUsdPerYear' | 'depositMyr'>;
+
+export interface NewsArticle {
+  slug: string;
+  sourceSlug: string;
+  source: string;
+  title: string;
+  titleShort?: string;
+  category: string;
+  date: string;
+  author?: string;
+  readTime?: string;
+  excerpt: string;
+  body: string[];
+  image?: string;
+  imageCaption: string;
+  imageAlt: string;
+  featured?: boolean;
+}
+
+export interface LegacyUrlMapping {
+  legacyPath: string;
+  type: string;
+  action: '200 Page' | '301 Redirect' | '410 Gone';
+  canonicalPath: string;
+  targetRoute: string;
+  area: string;
+  note: string;
+}
+
+export const OFFICIAL_BRAND_ASSETS = {
+	logoWhite: withBase("/assets/brand/alfa-logo-white.png"),
+	logoBlack: withBase("/assets/brand/alfa-logo-black.png"),
+	campusBuildingPortrait: withBase("/src/assets/images/alfa_campus_building.jpg"),
+	campusBuildingFull: withBase("/src/assets/images/alfa_campus_entrance.jpg")
+};
+export const INSTITUTION_PROFILE = {
+	legalName: "ALFA University College",
+	acronym: "AUC",
+	motto: "A Leader For All",
+	tagline: "Inspire. Innovate. Impact.",
+	vision: "ALFA is a leading leader as a knowledge provider.",
+	mission: "ALFA provides a conducive educational affiliation with local and foreign universities in shaping Amazing Learning for Advancement.",
+	iptsRef: "IPTS Registration Reference No. 211",
+	address: "Lot 13, Persiaran Kewajipan, USJ 1, 47600 Subang Jaya, Selangor, Malaysia",
+	tel: "+603-5631 9208",
+	fax: "+603-5631 9221",
+	email: "enquiry@alfa.edu.my",
+	website: "https://alfa.edu.my/",
+	highways: "LDP, NPE, Federal Highway & KESAS",
+	transit: "USJ 7 LRT Station (Kelana Jaya Line) & BRT Sunway Line with Persiaran Kewajipan feeder buses",
+	studentStats: {
+		total: 3276,
+		undergraduatePct: "67.8%",
+		postgraduatePct: "32.2%",
+		malaysianCount: 1601,
+		malaysianPct: "48.9%",
+		internationalCount: 1675,
+		internationalPct: "51.1%",
+		graduateEmploymentRate: "95%"
+	},
+	raiseValues: [
+		{
+			letter: "R",
+			title: "Respect",
+			desc: "Honouring every scholar, practitioner, and community across 40+ nationalities."
+		},
+		{
+			letter: "A",
+			title: "Adaptability",
+			desc: "Preparing graduates for evolving studio, clinical, digital, and ASEAN workplaces."
+		},
+		{
+			letter: "I",
+			title: "Integrity",
+			desc: "Transparent MQA-governed academic standards, ISO quality systems, and PDPA governance."
+		},
+		{
+			letter: "S",
+			title: "Service",
+			desc: "Dedicated mentorship from admissions through graduation and lifelong learning."
+		},
+		{
+			letter: "E",
+			title: "Empathy",
+			desc: "Inclusive, supportive campus culture aligned with UN SDG 4 and SDG 5."
+		}
+	],
+	historyPhases: [
+		{
+			period: "1998",
+			title: "Alif Creative Academy — Paramount Gardens, Petaling Jaya",
+			detail: "Founded as a boutique specialist academy focused on art, graphic design, interior design, and architectural craft."
+		},
+		{
+			period: "2000 – 2021",
+			title: "ALFA International College — Subang Square (SS15)",
+			detail: "Earned ISO International Quality Certification (2015), joined Nusantara Education Group (2017), and expanded into Early Childhood Education, Business, and Accounting."
+		},
+		{
+			period: "2021 – Present",
+			title: "ALFA University College — Standalone USJ 1 Campus (2025)",
+			detail: "Upgraded to University College status by MOHE/KPT in 2021, established the Centre for Postgraduate Studies in 2022, and relocated in 2025 to its standalone campus at Lot 13, Persiaran Kewajipan, USJ 1, Subang Jaya."
+		}
+	],
+	leadership: [
+		{
+			role: "Chairman",
+			name: "Prof. Dr. Shaharuddin Bin Mohd Satha",
+			note: "Institutional Chair & Governance"
+		},
+		{
+			role: "Managing Director",
+			name: "Dr. Fairuz Bin Kamarulzaman",
+			note: "Executive Leadership & Nusantara Education Group"
+		},
+		{
+			role: "Vice-Chancellor",
+			name: "Prof. Dr. Nurliza Haslin Binti Muslim",
+			note: "Ed.D. (Univ. of Houston), M.S. (UPM); 35+ years in higher education; joined ALFA in 2002"
+		}
+	],
+	boardOfGovernors: [
+		"Prof. Dr. Mohd Zambri Bin Jaafar",
+		"Prof. Datuk Dr. Yahya Bin Ibrahim",
+		"Prof. Dr. Mohamad Hanapi Mohamad"
+	],
+	seniorAcademicFigures: ["Prof. Dr. Adenan Ayob", "Prof. Azhar Bin Ahmad"],
+	specializedCentres: [
+		{
+			name: "Centre for Postgraduate Studies",
+			established: "Established 2022",
+			focus: "Master’s and PhD supervision, proposal defence, and doctoral research governance."
+		},
+		{
+			name: "Research Management Centre (RMC)",
+			established: "Institutional Research Hub",
+			focus: "Internal grants, ethics review, publications, and international academic colloquiums."
+		},
+		{
+			name: "APEL Center",
+			established: "MQA-Aligned Lifelong Learning",
+			focus: "Accreditation of Prior Experiential Learning (APEL A & C) pathways for working professionals."
+		},
+		{
+			name: "PILC Language Center",
+			established: "Preparatory & Intensive English",
+			focus: "Cambridge-aligned placement diagnostics and intensive academic English readiness."
+		}
+	],
+	accreditationsAndRankings: [
+		{
+			title: "2024 THE Impact Rankings (SDG 4)",
+			detail: "Ranked Top 5 Private Universities in Malaysia and Top 13 Overall Universities in Malaysia for SDG 4 (Quality Education)."
+		},
+		{
+			title: "MQA & ISO Quality Certification",
+			detail: "Full Malaysian Qualifications Agency (MQA) programme accreditation (IPTS Ref. No. 211) and ISO International Quality Certification since 2015."
+		},
+		{
+			title: "Professional & International Recognition",
+			detail: "Recognised by the Board of Architects Malaysia (LAM), Cambridge Assessment, Emirates International Accreditation Centre, and listed by China’s CSCSE (Ministry of Education)."
+		},
+		{
+			title: "Global Academic Ties",
+			detail: "Active delegations and merit scholarship pathways with Central Asia (including Embassy of Uzbekistan partnerships), Indonesia (MoU with Universitas Muslim Indonesia), Africa, and the Middle East."
+		}
+	]
+};
+export const EDITORIAL_PHOTOS = {
+	campusBuilding: {
+		src: OFFICIAL_BRAND_ASSETS.campusBuildingPortrait,
+		caption: "ALFA University College campus building, USJ 1, Subang Jaya.",
+		alt: "ALFA University College campus building at USJ 1, Subang Jaya"
+	},
+	campusHero: {
+		src: withBase("/src/assets/images/alfa_campus_entrance.jpg"),
+		caption: "Main campus entrance, USJ 1, Subang Jaya.",
+		alt: "Entrance of the ALFA University College campus at USJ 1, Subang Jaya"
+	},
+	designStudio: {
+		src: withBase("/src/assets/images/alfa_community_service.jpg"),
+		caption: "ALFA University College students during a community initiative.",
+		alt: "ALFA University College students taking part in a community service initiative"
+	},
+	culinaryKitchen: {
+		src: withBase("/src/assets/images/alfa_students_campus.jpg"),
+		caption: "ALFA University College students, USJ 1 campus.",
+		alt: "Group of ALFA University College students outside the campus building"
+	},
+	pharmacyLab: {
+		src: withBase("/src/assets/images/alfa_lecture_hall.jpg"),
+		caption: "Applied health sciences teaching, USJ 1 campus.",
+		alt: "Students using laptops during an applied health sciences class at ALFA University College"
+	},
+	libraryCommons: {
+		src: withBase("/src/assets/images/alfa_library.jpg"),
+		caption: "Library and reading commons, ALFA University College.",
+		alt: "Students studying together in the ALFA University College library"
+	},
+	convocationHall: {
+		src: withBase("/src/assets/images/alfa_graduation.jpg"),
+		caption: "Graduates at ALFA University College convocation.",
+		alt: "ALFA University College graduates in academic gowns at convocation"
+	},
+	studentsInternational: {
+		src: withBase("/src/assets/images/alfa_students_campus.jpg"),
+		caption: "Malaysian and international scholars at ALFA University College, USJ 1 campus.",
+		alt: "Malaysian and international students at ALFA University College, USJ 1 campus"
+	},
+	brandbookScholarCutout: {
+		src: withBase("/src/assets/images/brandbook_scholar_cutout.png"),
+		caption: "Design & architecture scholar in motion — USJ 1 Studio Practice.",
+		alt: "ALFA University College architecture and design scholar walking with drafting tube and sketchbook"
+	},
+	brandbookStoryStudio: {
+		src: withBase("/src/assets/images/brandbook_story_studio.jpg"),
+		caption: "Architectural model-making and precision studio craft, USJ 1.",
+		alt: "Student measuring an architectural scale model with brass calipers in an ALFA design studio"
+	},
+	brandbookStoryHorizon: {
+		src: withBase("/src/assets/images/brandbook_story_horizon.jpg"),
+		caption: "Postgraduate & undergraduate scholarship — Subang Jaya colonnade.",
+		alt: "Graduate researcher standing beside modernist travertine columns looking toward the horizon"
+	},
+	brandbookPlazaTwilight: {
+		src: withBase("/src/assets/images/brandbook_plaza_twilight.jpg"),
+		caption: "ALFA University College architectural monolith & facade identity — Subang Jaya.",
+		alt: "Twilight architectural view of ALFA University College plaza with illuminated ALFA A Leader For All street monolith and facade banner"
+	}
+};
+export const SCHOOLS: School[] = [
+	{
+		slug: "visual-communication",
+		name: "School of Visual Communication",
+		nameMs: "Sekolah Komunikasi Visual",
+		shortName: "Visual Communication",
+		dean: "Assoc. Prof. Ir. Ts. Nadia Hanim Zulkifli",
+		deanRole: "Dean, Visual Communication (Synthetic Profile)",
+		summary: "ALFA’s founding discipline — studio-based training in graphic design, multimedia, photography, brand typography, and editorial illustration.",
+		summaryMs: "Disiplin pengasas ALFA — latihan berasaskan studio dalam reka bentuk grafik, multimedia, fotografi dan tipografi jenama.",
+		heroPhoto: EDITORIAL_PHOTOS.designStudio.src,
+		heroCaption: EDITORIAL_PHOTOS.designStudio.caption,
+		heroAlt: EDITORIAL_PHOTOS.designStudio.alt,
+		facilities: [
+			"4 Apple iMac Computer Labs (Adobe Creative Cloud)",
+			"Printmaking & Typography Studio",
+			"Critique Gallery & Theatre Room",
+			"Photography Cyclorama Bay"
+		],
+		facultyMembers: [
+			{
+				name: "Assoc. Prof. Nadia Hanim Zulkifli",
+				title: "Dean",
+				specialty: "Editorial Systems & Wayfinding"
+			},
+			{
+				name: "Chong Wei Ming",
+				title: "Programme Leader",
+				specialty: "Brand Identity & Print Craft"
+			},
+			{
+				name: "Dr. Kavitha Subramaniam",
+				title: "Senior Lecturer",
+				specialty: "Interactive Media & Motion"
+			}
+		]
+	},
+	{
+		slug: "built-environment",
+		name: "School of Built Environment",
+		nameMs: "Sekolah Alam Bina",
+		shortName: "Built Environment",
+		dean: "Ar. Dr. Faridah binti Kamarudin",
+		deanRole: "Dean, Built Environment (Synthetic Profile)",
+		summary: "Interior architecture, architectural technology, sustainable urban design, and spatial fabrication grounded in Malaysian tropical practice.",
+		summaryMs: "Seni bina dalaman, teknologi seni bina, reka bentuk bandar lestari dan fabrikasi ruang berasaskan iklim tropika.",
+		heroPhoto: EDITORIAL_PHOTOS.campusHero.src,
+		heroCaption: EDITORIAL_PHOTOS.campusHero.caption,
+		heroAlt: EDITORIAL_PHOTOS.campusHero.alt,
+		facilities: [
+			"LAM-Aligned Architecture Drafting Studios",
+			"AutoCAD & 3D Studio Max iMac Labs",
+			"Timber & Model Fabrication Workshop",
+			"Material & Lighting Library"
+		],
+		facultyMembers: [
+			{
+				name: "Ar. Dr. Faridah Kamarudin",
+				title: "Dean",
+				specialty: "Tropical Passive Architecture"
+			},
+			{
+				name: "Lim Kah Seng",
+				title: "Programme Leader",
+				specialty: "Interior Spatial Detailing"
+			},
+			{
+				name: "Tunde Adebayo",
+				title: "Senior Lecturer",
+				specialty: "Construction Technology & BIM"
+			}
+		]
+	},
+	{
+		slug: "business-management-accounting",
+		name: "School of Business, Management, Technology & Accounting",
+		nameMs: "Sekolah Perniagaan, Pengurusan, Teknologi & Perakaunan",
+		shortName: "Business & Accounting",
+		dean: "Prof. Dr. Tan Boon Huat",
+		deanRole: "Dean, Business & Accounting (Synthetic Profile)",
+		summary: "Applied commerce, corporate governance, accounting, supply chain, and postgraduate business leadership across on-campus and ODL modes.",
+		summaryMs: "Perdagangan gunaan, tadbir urus korporat, perakaunan, rantaian bekalan dan kepimpinan perniagaan pascasiswazah.",
+		heroPhoto: EDITORIAL_PHOTOS.libraryCommons.src,
+		heroCaption: EDITORIAL_PHOTOS.libraryCommons.caption,
+		heroAlt: EDITORIAL_PHOTOS.libraryCommons.alt,
+		facilities: [
+			"Financial Analytics Lab",
+			"Executive Case Seminar Rooms",
+			"Postgraduate Research Commons",
+			"Work-Based Industry Hub"
+		],
+		facultyMembers: [
+			{
+				name: "Prof. Dr. Tan Boon Huat",
+				title: "Dean",
+				specialty: "Corporate Finance & Governance"
+			},
+			{
+				name: "Dr. Siti Noraini Razak",
+				title: "Programme Leader (MBA/PhD)",
+				specialty: "ASEAN Trade & Strategy"
+			},
+			{
+				name: "Rajan Krishnan",
+				title: "Senior Lecturer",
+				specialty: "Audit, Taxation & IFRS"
+			}
+		]
+	},
+	{
+		slug: "education-language-general-studies",
+		name: "School of Education, Language & General Studies",
+		nameMs: "Sekolah Pendidikan, Bahasa & Pengajian Umum",
+		shortName: "Education & Language",
+		dean: "Dr. Nurul Huda Abdullah",
+		deanRole: "Dean, Education & Language (Synthetic Profile)",
+		summary: "Early childhood pedagogy, TESL, applied linguistics, and institutional Mata Pelajaran Umum (MPU) alongside PILC English preparation.",
+		summaryMs: "Pedagogi pendidikan awal kanak-kanak, TESL, linguistik gunaan dan pengajian umum bersama persediaan bahasa PILC.",
+		heroPhoto: EDITORIAL_PHOTOS.studentsInternational.src,
+		heroCaption: EDITORIAL_PHOTOS.studentsInternational.caption,
+		heroAlt: EDITORIAL_PHOTOS.studentsInternational.alt,
+		facilities: [
+			"Early Childhood Practicum Room",
+			"PILC Language Assessment Lab",
+			"Micro-Teaching Observation Suite",
+			"Curriculum Resource Archive"
+		],
+		facultyMembers: [
+			{
+				name: "Dr. Nurul Huda Abdullah",
+				title: "Dean",
+				specialty: "Early Childhood Curriculum"
+			},
+			{
+				name: "Sharmila Nair",
+				title: "Head of PILC",
+				specialty: "Academic English & IELTS Preparation"
+			},
+			{
+				name: "Hafizuddin Mansor",
+				title: "Lecturer",
+				specialty: "Malaysian Studies & Ethics"
+			}
+		]
+	},
+	{
+		slug: "hospitality-tourism",
+		name: "School of Hospitality & Tourism Management",
+		nameMs: "Sekolah Pengurusan Hospitaliti & Pelancongan",
+		shortName: "Hospitality & Tourism",
+		dean: "Chef Prof. Madya Azlan Shah Ibrahim",
+		deanRole: "Dean, Hospitality & Tourism (Synthetic Profile)",
+		summary: "Culinary arts, pastry production, hotel operations, and tourism management taught in live stainless training kitchens and a campus dining room.",
+		summaryMs: "Seni kulinari, pastri, operasi hotel dan pengurusan pelancongan di dapur latihan profesional dan restoran kampus.",
+		heroPhoto: EDITORIAL_PHOTOS.culinaryKitchen.src,
+		heroCaption: EDITORIAL_PHOTOS.culinaryKitchen.caption,
+		heroAlt: EDITORIAL_PHOTOS.culinaryKitchen.alt,
+		facilities: [
+			"The ALFA Kitchen (Commercial Training Kitchen)",
+			"Pastry & Boulangerie Lab",
+			"Campus Training Restaurant",
+			"Mock Hotel Front Office Suite"
+		],
+		facultyMembers: [
+			{
+				name: "Chef Azlan Shah Ibrahim",
+				title: "Dean",
+				specialty: "Malaysian & Contemporary Gastronomy"
+			},
+			{
+				name: "Ng Mei Ling",
+				title: "Programme Leader",
+				specialty: "Patisserie & Food Safety"
+			},
+			{
+				name: "Tariq Al-Mansoor",
+				title: "Senior Lecturer",
+				specialty: "International Hotel Revenue Management"
+			}
+		]
+	},
+	{
+		slug: "engineering",
+		name: "School of Engineering",
+		nameMs: "Sekolah Kejuruteraan",
+		shortName: "Engineering",
+		dean: "Ir. Dr. Mohanadas Velayutham",
+		deanRole: "Dean, Engineering (Synthetic Profile)",
+		summary: "Practical mechanical, electrical, mechatronics, and industrial engineering diplomas and degrees linked to Selangor manufacturing employers.",
+		summaryMs: "Diploma dan ijazah kejuruteraan mekanikal, elektrikal, mekatronik dan industri yang berhubung rapat dengan industri Selangor.",
+		heroCaption: "[PHOTO — 16:9] Engineering workshop with CNC lathe and instrumentation benches, USJ 1 campus.",
+		heroAlt: "Engineering workshop placeholder awaiting campus photography",
+		placeholderBrief: "Engineering students calibrating circuits and mechanical assemblies at workshop benches, natural light, faces optional",
+		facilities: [
+			"Electrical & Instrumentation Lab",
+			"Mechatronics & PLC Workshop",
+			"Materials Testing Bench",
+			"CAD/CAM Prototyping Bay"
+		],
+		facultyMembers: [
+			{
+				name: "Ir. Dr. Mohanadas Velayutham",
+				title: "Dean",
+				specialty: "Power Systems & Control"
+			},
+			{
+				name: "Ir. Ahmad Faizal Othman",
+				title: "Programme Leader",
+				specialty: "Mechatronics & Automation"
+			},
+			{
+				name: "Dr. Zhang Wei",
+				title: "Senior Lecturer",
+				specialty: "Applied Thermodynamics"
+			}
+		]
+	},
+	{
+		slug: "information-technology",
+		name: "School of Information Technology",
+		nameMs: "Sekolah Teknologi Maklumat",
+		shortName: "Information Technology",
+		dean: "Assoc. Prof. Dr. Jason Lee Kok Wai",
+		deanRole: "Dean, Information Technology (Synthetic Profile)",
+		summary: "Software engineering, cybersecurity, data systems, cloud infrastructure, and applied computer science built around live studio projects.",
+		summaryMs: "Kejuruteraan perisian, keselamatan siber, sistem data dan sains komputer gunaan berasaskan projek industri.",
+		heroCaption: "[PHOTO — 16:9] Systems engineering and cybersecurity computer laboratory, USJ 1 campus.",
+		heroAlt: "Information technology lab placeholder awaiting campus photography",
+		placeholderBrief: "IT students debugging network hardware and code across dual-monitor workstations, natural window light",
+		facilities: [
+			"Cybersecurity Sandbox Lab",
+			"Software Engineering Studio",
+			"Networking & Hardware Rack Room",
+			"Data Systems Lab"
+		],
+		facultyMembers: [
+			{
+				name: "Assoc. Prof. Dr. Jason Lee",
+				title: "Dean",
+				specialty: "Distributed Systems & Cloud Security"
+			},
+			{
+				name: "Nurul Izzati Salleh",
+				title: "Programme Leader",
+				specialty: "Software Architecture & QA"
+			},
+			{
+				name: "Farhan Mahmood",
+				title: "Senior Lecturer",
+				specialty: "Applied Machine Learning & Data Engineering"
+			}
+		]
+	},
+	{
+		slug: "healthcare",
+		name: "School of Healthcare",
+		nameMs: "Sekolah Sains Kesihatan",
+		shortName: "Healthcare",
+		dean: "Prof. Dr. Rosnah binti Ismail",
+		deanRole: "Dean, Healthcare (Synthetic Profile)",
+		summary: "Pharmacy, nursing support, physiotherapy, medical laboratory sciences, and healthcare management with supervised clinical placements.",
+		summaryMs: "Farmasi, fisioterapi, sains makmal perubatan dan pengurusan kesihatan dengan penempatan klinikal berpenyeliaan.",
+		heroPhoto: EDITORIAL_PHOTOS.pharmacyLab.src,
+		heroCaption: EDITORIAL_PHOTOS.pharmacyLab.caption,
+		heroAlt: EDITORIAL_PHOTOS.pharmacyLab.alt,
+		facilities: [
+			"Pharmacy Compounding Laboratory",
+			"Clinical Simulation Ward",
+			"Anatomy & Physiology Lab",
+			"Microbiology & Analytical Bench"
+		],
+		facultyMembers: [
+			{
+				name: "Prof. Dr. Rosnah Ismail",
+				title: "Dean",
+				specialty: "Clinical Pharmacy & Public Health"
+			},
+			{
+				name: "Dr. Anitha Devi",
+				title: "Programme Leader",
+				specialty: "Pharmaceutical Sciences"
+			},
+			{
+				name: "Dr. Mahmudul Hasan",
+				title: "Senior Lecturer",
+				specialty: "Biomedical Diagnostics"
+			}
+		]
+	}
+];
+export const RAW_62_PROGRAMMES = [
+	{
+		slug: "diploma-in-graphic-design",
+		title: "Diploma in Graphic Design",
+		schoolSlug: "visual-communication",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "A5775",
+		featured: true,
+		modules: [
+			"Typography & Grid Systems",
+			"Visual Identity Studio",
+			"Editorial Print Production",
+			"Interactive Design Lab"
+		],
+		careers: [
+			"Brand Designer",
+			"Art Director",
+			"Publication Designer",
+			"Packaging Specialist"
+		]
+	},
+	{
+		slug: "diploma-in-multimedia-design",
+		title: "Diploma in Multimedia Design",
+		schoolSlug: "visual-communication",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "A5933",
+		modules: [
+			"Motion Principles",
+			"Audio-Visual Storytelling",
+			"Interface Prototyping",
+			"Digital Post-Production"
+		],
+		careers: [
+			"Motion Designer",
+			"UI Designer",
+			"Digital Media Producer"
+		]
+	},
+	{
+		slug: "diploma-in-photography-visual-imaging",
+		title: "Diploma in Photography & Visual Imaging",
+		schoolSlug: "visual-communication",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Documentary Lighting",
+			"Commercial Studio Practice",
+			"Archival Colour Grading",
+			"Visual Narrative"
+		],
+		careers: [
+			"Editorial Photographer",
+			"Commercial Retoucher",
+			"Visual Archivist"
+		]
+	},
+	{
+		slug: "diploma-in-illustration-visual-narrative",
+		title: "Diploma in Illustration & Visual Narrative",
+		schoolSlug: "visual-communication",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Observational Drawing",
+			"Sequential Storytelling",
+			"Printmaking Techniques",
+			"Editorial Illustration"
+		],
+		careers: [
+			"Editorial Illustrator",
+			"Concept Artist",
+			"Children’s Book Illustrator"
+		]
+	},
+	{
+		slug: "ba-hons-visual-communication-design",
+		title: "Bachelor of Arts (Hons) in Visual Communication Design",
+		schoolSlug: "visual-communication",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		featured: true,
+		modules: [
+			"Design Research Methods",
+			"Information & Wayfinding Systems",
+			"Typeface Design",
+			"Honours Studio Capstone"
+		],
+		careers: [
+			"Design Director",
+			"Experience Architect",
+			"Brand Systems Lead"
+		]
+	},
+	{
+		slug: "ba-hons-digital-media-communication",
+		title: "Bachelor of Arts (Hons) in Digital Media & Communication",
+		schoolSlug: "visual-communication",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Media Strategy",
+			"Documentary Film Practice",
+			"Public Campaigns",
+			"Digital Ethics & Law"
+		],
+		careers: [
+			"Creative Producer",
+			"Communications Strategist",
+			"Digital Editor"
+		]
+	},
+	{
+		slug: "foundation-in-arts-design",
+		title: "Foundation in Arts & Design",
+		schoolSlug: "visual-communication",
+		level: "Foundation",
+		duration: "1 Year (3 Semesters)",
+		credits: 50,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA15205",
+		modules: [
+			"Drawing Fundamentals",
+			"Colour & Material Studies",
+			"Design History",
+			"Academic English"
+		],
+		careers: ["Direct progression to ALFA Bachelor’s Design & Architecture degrees"]
+	},
+	{
+		slug: "master-of-design-visual-communication",
+		title: "Master of Design (Visual Communication)",
+		schoolSlug: "visual-communication",
+		level: "Master's",
+		duration: "1.5 Years (Full-time) / 2.5 Years (Part-time)",
+		credits: 42,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Critical Design Inquiry",
+			"Southeast Asian Visual Culture",
+			"Practice-Led Research Studio",
+			"Master’s Dissertation"
+		],
+		careers: [
+			"Design Educator",
+			"Principal Designer",
+			"Cultural Institution Curator"
+		]
+	},
+	{
+		slug: "diploma-in-interior-architecture",
+		title: "Diploma in Interior Architecture",
+		schoolSlug: "built-environment",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 92,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "A7673",
+		featured: true,
+		modules: [
+			"Spatial Composition Studio",
+			"Building Materials & Finishes",
+			"Lighting & Acoustics",
+			"Technical Detailing & BIM"
+		],
+		careers: [
+			"Junior Interior Architect",
+			"Spatial Designer",
+			"Exhibition Designer"
+		]
+	},
+	{
+		slug: "diploma-in-architecture",
+		title: "Diploma in Architecture",
+		schoolSlug: "built-environment",
+		level: "Diploma",
+		duration: "3 Years (8 Semesters)",
+		credits: 96,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "A7672",
+		modules: [
+			"Architectural Design Studio I–V",
+			"Tropical Environmental Science",
+			"Structural Systems",
+			"Measured Drawing"
+		],
+		careers: [
+			"Assistant Architect",
+			"BIM Coordinator",
+			"Site Technical Coordinator"
+		]
+	},
+	{
+		slug: "diploma-in-quantity-surveying",
+		title: "Diploma in Quantity Surveying",
+		schoolSlug: "built-environment",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Measurement of Building Works",
+			"Construction Economics",
+			"Contract Administration",
+			"Cost Estimating"
+		],
+		careers: [
+			"Assistant Quantity Surveyor",
+			"Contract Executive",
+			"Cost Estimator"
+		]
+	},
+	{
+		slug: "diploma-in-building-surveying",
+		title: "Diploma in Building Surveying",
+		schoolSlug: "built-environment",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Building Pathology",
+			"Maintenance Management",
+			"Malaysian Uniform Building By-Laws",
+			"Inspection Lab"
+		],
+		careers: [
+			"Building Inspector",
+			"Facilities Officer",
+			"Conservation Assistant"
+		]
+	},
+	{
+		slug: "bsc-hons-interior-architecture",
+		title: "Bachelor of Science (Hons) in Interior Architecture",
+		schoolSlug: "built-environment",
+		level: "Bachelor's",
+		duration: "3.5 Years (10 Semesters)",
+		credits: 126,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Adaptive Reuse Studio",
+			"Sustainable Interior Systems",
+			"Professional Practice",
+			"Thesis Design Project"
+		],
+		careers: [
+			"Interior Architect",
+			"Workplace Strategist",
+			"Hospitality Spatial Lead"
+		]
+	},
+	{
+		slug: "bsc-hons-construction-management",
+		title: "Bachelor of Science (Hons) in Construction Management",
+		schoolSlug: "built-environment",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus", "Work-Based Learning"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Project Scheduling & Controls",
+			"OSH & Site Governance",
+			"Procurement Law",
+			"Industrial Placement"
+		],
+		careers: [
+			"Construction Manager",
+			"Project Controls Engineer",
+			"Site Operations Lead"
+		]
+	},
+	{
+		slug: "certificate-in-architectural-drafting",
+		title: "Certificate in Architectural Drafting & CAD",
+		schoolSlug: "built-environment",
+		level: "Certificate",
+		duration: "1.5 Years (4 Semesters)",
+		credits: 60,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA3366",
+		modules: [
+			"Technical Orthographic Drawing",
+			"2D/3D CAD Documentation",
+			"Building Detailing Basics",
+			"Site Survey"
+		],
+		careers: ["CAD Draughtsperson", "Architectural Technician"]
+	},
+	{
+		slug: "master-of-sustainable-built-environment",
+		title: "Master of Sustainable Built Environment",
+		schoolSlug: "built-environment",
+		level: "Master's",
+		duration: "1.5 Years",
+		credits: 40,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Tropical Green Building Standards",
+			"Urban Microclimate Analysis",
+			"Life-Cycle Costing",
+			"Research Thesis"
+		],
+		careers: [
+			"Sustainability Consultant",
+			"Green Building Facilitator",
+			"Urban Researcher"
+		]
+	},
+	{
+		slug: "foundation-in-business",
+		title: "Foundation in Business",
+		schoolSlug: "business-management-accounting",
+		level: "Foundation",
+		duration: "1 Year (3 Semesters)",
+		credits: 50,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA15158",
+		modules: [
+			"Principles of Economics",
+			"Introductory Accounting",
+			"Business Mathematics",
+			"Critical Thinking"
+		],
+		careers: ["Direct entry into ALFA Business, Accounting, and Management degrees"]
+	},
+	{
+		slug: "diploma-in-business-administration",
+		title: "Diploma in Business Administration",
+		schoolSlug: "business-management-accounting",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA8031",
+		featured: true,
+		modules: [
+			"Organisational Management",
+			"Financial Accounting",
+			"Malaysian Commercial Law",
+			"Operations Planning"
+		],
+		careers: [
+			"Operations Executive",
+			"Business Coordinator",
+			"SME Manager"
+		]
+	},
+	{
+		slug: "diploma-in-accounting",
+		title: "Diploma in Accounting",
+		schoolSlug: "business-management-accounting",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA8465",
+		modules: [
+			"Financial Reporting I & II",
+			"Cost & Management Accounting",
+			"Malaysian Taxation",
+			"Audit Foundations"
+		],
+		careers: [
+			"Accounts Executive",
+			"Audit Assistant",
+			"Tax Associate"
+		]
+	},
+	{
+		slug: "diploma-in-human-resource-management",
+		title: "Diploma in Human Resource Management",
+		schoolSlug: "business-management-accounting",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Malaysian Employment Act 1955",
+			"Compensation & Benefits",
+			"Talent Acquisition",
+			"Industrial Relations"
+		],
+		careers: [
+			"HR Executive",
+			"Payroll & Compliance Officer",
+			"People Operations Coordinator"
+		]
+	},
+	{
+		slug: "diploma-in-logistics-supply-chain",
+		title: "Diploma in Logistics & Supply Chain Management",
+		schoolSlug: "business-management-accounting",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus", "Work-Based Learning"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Freight & Port Operations",
+			"Inventory Analytics",
+			"Customs & Trade Compliance",
+			"Warehouse Systems"
+		],
+		careers: [
+			"Logistics Planner",
+			"Procurement Officer",
+			"Port Operations Executive"
+		]
+	},
+	{
+		slug: "bachelor-of-business-administration-hons",
+		title: "Bachelor of Business Administration (Hons)",
+		schoolSlug: "business-management-accounting",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA14724",
+		modules: [
+			"Strategic Management",
+			"Corporate Finance",
+			"International Trade",
+			"Applied Business Research"
+		],
+		careers: [
+			"Management Consultant",
+			"Commercial Manager",
+			"Corporate Strategist"
+		]
+	},
+	{
+		slug: "bachelor-of-accounting-hons",
+		title: "Bachelor of Accounting (Hons)",
+		schoolSlug: "business-management-accounting",
+		level: "Bachelor's",
+		duration: "4 Years (12 Semesters)",
+		credits: 135,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Advanced MFRS Reporting",
+			"Corporate Audit & Assurance",
+			"Company Law",
+			"Accounting Information Systems"
+		],
+		careers: [
+			"Chartered Accountant Track",
+			"Internal Auditor",
+			"Financial Controller"
+		]
+	},
+	{
+		slug: "bachelor-of-digital-business-hons",
+		title: "Bachelor of Digital Business & Technology (Hons)",
+		schoolSlug: "business-management-accounting",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Enterprise Platforms",
+			"Product Analytics",
+			"Digital Commerce Law",
+			"FinTech & Payment Governance"
+		],
+		careers: [
+			"Product Analyst",
+			"Digital Transformation Lead",
+			"E-Commerce Operations Manager"
+		]
+	},
+	{
+		slug: "master-of-business-administration",
+		title: "Master of Business Administration (MBA)",
+		schoolSlug: "business-management-accounting",
+		level: "Master's",
+		duration: "1.5 Years (Full-time) / 2 Years (ODL)",
+		credits: 42,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA14726",
+		featured: true,
+		modules: [
+			"Managerial Economics",
+			"Corporate Governance & Ethics",
+			"ASEAN Market Strategy",
+			"Applied Consultancy Project"
+		],
+		careers: [
+			"General Manager",
+			"Director of Operations",
+			"Strategy Lead"
+		]
+	},
+	{
+		slug: "phd-in-management",
+		title: "Doctor of Philosophy (PhD) in Management",
+		schoolSlug: "business-management-accounting",
+		level: "PhD",
+		duration: "3 Years (Full-time) / 4 Years (Part-time)",
+		credits: null,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA15094",
+		modules: [
+			"Research Philosophy & Methodology",
+			"Quantitative & Qualitative Design",
+			"Proposal Defence",
+			"Doctoral Viva & Thesis"
+		],
+		careers: [
+			"University Academic",
+			"Policy Researcher",
+			"Chief Strategy Advisor"
+		]
+	},
+	{
+		slug: "diploma-in-early-childhood-education",
+		title: "Diploma in Early Childhood Education",
+		schoolSlug: "education-language-general-studies",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "A9699",
+		featured: true,
+		modules: [
+			"Child Development Psychology",
+			"Play-Based Curriculum",
+			"Health, Safety & Nutrition",
+			"Supervised Practicum"
+		],
+		careers: [
+			"Preschool Educator",
+			"Early Learning Centre Supervisor",
+			"Curriculum Specialist"
+		]
+	},
+	{
+		slug: "diploma-in-english-communication",
+		title: "Diploma in English for Professional Communication",
+		schoolSlug: "education-language-general-studies",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Applied Phonetics & Discourse",
+			"Workplace Technical Writing",
+			"Cross-Cultural Pragmatics",
+			"Public Speaking"
+		],
+		careers: [
+			"Corporate Communications Officer",
+			"Editorial Assistant",
+			"Language Trainer"
+		]
+	},
+	{
+		slug: "bachelor-of-early-childhood-education-hons",
+		title: "Bachelor of Early Childhood Education (Hons)",
+		schoolSlug: "education-language-general-studies",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Inclusive Special Education",
+			"Early Literacy Assessment",
+			"Centre Leadership & Licensing",
+			"Teaching Practicum"
+		],
+		careers: [
+			"Early Years Principal",
+			"Special Needs Coordinator",
+			"Educational Consultant"
+		]
+	},
+	{
+		slug: "bachelor-of-education-tesl-hons",
+		title: "Bachelor of Education (TESL) (Hons)",
+		schoolSlug: "education-language-general-studies",
+		level: "Bachelor's",
+		duration: "3.5 Years (10 Semesters)",
+		credits: 124,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Second Language Acquisition",
+			"Testing & Evaluation",
+			"Syntax & Semantics",
+			"School Teaching Practicum"
+		],
+		careers: [
+			"English Language Teacher",
+			"Academic Coordinator",
+			"Assessment Designer"
+		]
+	},
+	{
+		slug: "postgraduate-diploma-in-teaching",
+		title: "Postgraduate Diploma in Higher Education Teaching",
+		schoolSlug: "education-language-general-studies",
+		level: "Master's",
+		duration: "1 Year",
+		credits: 30,
+		modes: ["Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Outcome-Based Education (OBE)",
+			"Assessment Moderation",
+			"Digital Pedagogy",
+			"Teaching Portfolio"
+		],
+		careers: ["Higher Education Lecturer", "Academic Quality Officer"]
+	},
+	{
+		slug: "master-of-education",
+		title: "Master of Education (MEd)",
+		schoolSlug: "education-language-general-studies",
+		level: "Master's",
+		duration: "1.5 Years",
+		credits: 40,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Educational Leadership",
+			"Curriculum Policy Analysis",
+			"Research Methods in Education",
+			"Dissertation"
+		],
+		careers: [
+			"School Principal",
+			"Ministry Policy Analyst",
+			"Teacher Educator"
+		]
+	},
+	{
+		slug: "phd-in-education",
+		title: "Doctor of Philosophy (PhD) in Education",
+		schoolSlug: "education-language-general-studies",
+		level: "PhD",
+		duration: "3 Years (Full-time)",
+		credits: null,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Advanced Qualitative Inquiry",
+			"Educational Measurement",
+			"Proposal Defence",
+			"Doctoral Thesis"
+		],
+		careers: ["Education Professor", "National Curriculum Advisor"]
+	},
+	{
+		slug: "diploma-in-culinary-arts",
+		title: "Diploma in Culinary Arts",
+		schoolSlug: "hospitality-tourism",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 92,
+		modes: ["On Campus", "Work-Based Learning"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA14848",
+		featured: true,
+		modules: [
+			"Classical & Asian Hot Kitchen",
+			"Food Hygiene & HACCP",
+			"Garde Manger & Butcheries",
+			"Live Restaurant Practicum"
+		],
+		careers: [
+			"Chef de Partie",
+			"Culinary R&D Specialist",
+			"Restaurant Kitchen Manager"
+		]
+	},
+	{
+		slug: "diploma-in-pastry-bakery-arts",
+		title: "Diploma in Pastry & Bakery Arts",
+		schoolSlug: "hospitality-tourism",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Artisanal Bread & Fermentation",
+			"Chocolate & Sugar Craft",
+			"Patisserie Production",
+			"Bakery Cost Control"
+		],
+		careers: [
+			"Pastry Chef",
+			"Artisan Baker",
+			"Patisserie Entrepreneur"
+		]
+	},
+	{
+		slug: "diploma-in-hotel-management",
+		title: "Diploma in Hotel Management",
+		schoolSlug: "hospitality-tourism",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus", "Work-Based Learning"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Front Office & Rooms Division",
+			"Food & Beverage Service",
+			"Hospitality Law",
+			"Hotel Property Systems"
+		],
+		careers: [
+			"Front Office Supervisor",
+			"Guest Relations Manager",
+			"Resort Operations Executive"
+		]
+	},
+	{
+		slug: "diploma-in-tourism-management",
+		title: "Diploma in Tourism Management",
+		schoolSlug: "hospitality-tourism",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA12167",
+		modules: [
+			"Destination Planning",
+			"Eco-Tourism Policy",
+			"Tour Operations & Ticketing",
+			"Cultural Heritage Management"
+		],
+		careers: [
+			"Destination Coordinator",
+			"Travel Operations Manager",
+			"Tourism Board Officer"
+		]
+	},
+	{
+		slug: "diploma-in-event-management",
+		title: "Diploma in Event Management",
+		schoolSlug: "hospitality-tourism",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA13342",
+		modules: [
+			"MICE Production",
+			"Venue Risk & Crowd Safety",
+			"Sponsorship & Budgeting",
+			"Live Event Capstone"
+		],
+		careers: [
+			"Conference Producer",
+			"Exhibition Manager",
+			"Corporate Events Lead"
+		]
+	},
+	{
+		slug: "bachelor-of-hospitality-management-hons",
+		title: "Bachelor of Hospitality Management (Hons)",
+		schoolSlug: "hospitality-tourism",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus", "Work-Based Learning"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA14957",
+		modules: [
+			"Hotel Revenue & Asset Strategy",
+			"Global Service Operations",
+			"Hospitality HR Leadership",
+			"Industry Internship"
+		],
+		careers: [
+			"Hotel Operations Manager",
+			"F&B Director",
+			"Regional Hospitality Analyst"
+		]
+	},
+	{
+		slug: "certificate-in-culinary-operations",
+		title: "Certificate in Culinary Operations",
+		schoolSlug: "hospitality-tourism",
+		level: "Certificate",
+		duration: "1.5 Years (4 Semesters)",
+		credits: 60,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Knife Skills & Stocks",
+			"Halal Kitchen Standards",
+			"Basic Baking",
+			"Kitchen Line Practice"
+		],
+		careers: ["Commis Chef", "Catering Line Cook"]
+	},
+	{
+		slug: "foundation-in-science-engineering",
+		title: "Foundation in Science & Engineering",
+		schoolSlug: "engineering",
+		level: "Foundation",
+		duration: "1 Year (3 Semesters)",
+		credits: 50,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Engineering Mathematics",
+			"Applied Physics",
+			"Chemistry & Materials",
+			"Computing for Engineers"
+		],
+		careers: ["Progression to Engineering, IT, and Healthcare Bachelor’s programmes"]
+	},
+	{
+		slug: "diploma-in-mechanical-engineering",
+		title: "Diploma in Mechanical Engineering",
+		schoolSlug: "engineering",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 92,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		featured: true,
+		modules: [
+			"Statics & Dynamics",
+			"Thermodynamics Lab",
+			"Manufacturing Processes",
+			"CAD Solid Modelling"
+		],
+		careers: [
+			"Assistant Mechanical Engineer",
+			"Maintenance Technician",
+			"Plant QA Specialist"
+		]
+	},
+	{
+		slug: "diploma-in-electrical-electronic-engineering",
+		title: "Diploma in Electrical & Electronic Engineering",
+		schoolSlug: "engineering",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 92,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Circuit Theory",
+			"Digital Electronics",
+			"Power Distribution",
+			"Microcontroller Lab"
+		],
+		careers: ["Electrical Engineering Technologist", "Test & Validation Technician"]
+	},
+	{
+		slug: "diploma-in-mechatronics-engineering",
+		title: "Diploma in Mechatronics Engineering",
+		schoolSlug: "engineering",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 92,
+		modes: ["On Campus", "Work-Based Learning"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"PLC Automation",
+			"Sensors & Actuators",
+			"Pneumatics & Hydraulics",
+			"Industrial Robotics"
+		],
+		careers: [
+			"Automation Technician",
+			"PLC Systems Specialist",
+			"Robotics Maintenance Lead"
+		]
+	},
+	{
+		slug: "diploma-in-civil-engineering",
+		title: "Diploma in Civil Engineering",
+		schoolSlug: "engineering",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 92,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Geotechnical Mechanics",
+			"Hydraulics & Drainage",
+			"Surveying Fieldwork",
+			"Reinforced Concrete Design"
+		],
+		careers: ["Site Engineering Assistant", "Infrastructure Inspector"]
+	},
+	{
+		slug: "bachelor-of-engineering-technology-industrial-hons",
+		title: "Bachelor of Engineering Technology (Industrial Automation) (Hons)",
+		schoolSlug: "engineering",
+		level: "Bachelor's",
+		duration: "3.5 Years (10 Semesters)",
+		credits: 124,
+		modes: ["On Campus", "Work-Based Learning"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Control Systems Design",
+			"Smart Factory Telemetry",
+			"Lean Six Sigma",
+			"Employer Capstone Placement"
+		],
+		careers: ["Industrial Automation Engineer", "Manufacturing Systems Lead"]
+	},
+	{
+		slug: "master-of-engineering-management",
+		title: "Master of Engineering Management",
+		schoolSlug: "engineering",
+		level: "Master's",
+		duration: "1.5 Years",
+		credits: 40,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Technical Project Governance",
+			"Reliability & Risk Engineering",
+			"Industrial Economics",
+			"Applied Thesis"
+		],
+		careers: [
+			"Engineering Manager",
+			"Plant Director",
+			"Technical Programme Manager"
+		]
+	},
+	{
+		slug: "diploma-in-information-technology",
+		title: "Diploma in Information Technology",
+		schoolSlug: "information-technology",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA13793",
+		featured: true,
+		modules: [
+			"Programming Fundamentals",
+			"Relational Database Systems",
+			"Web Engineering",
+			"Operating Systems & Linux"
+		],
+		careers: [
+			"Junior Software Developer",
+			"Systems Administrator",
+			"Technical Support Analyst"
+		]
+	},
+	{
+		slug: "diploma-in-computer-science",
+		title: "Diploma in Computer Science",
+		schoolSlug: "information-technology",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Data Structures & Algorithms",
+			"Discrete Mathematics",
+			"Computer Architecture",
+			"Object-Oriented Systems"
+		],
+		careers: [
+			"Software Engineer",
+			"Backend Developer",
+			"QA Automation Engineer"
+		]
+	},
+	{
+		slug: "diploma-in-cybersecurity",
+		title: "Diploma in Cybersecurity",
+		schoolSlug: "information-technology",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Network Defence",
+			"Ethical Hacking Lab",
+			"Cryptography Basics",
+			"PDPA & Security Governance"
+		],
+		careers: [
+			"SOC Analyst",
+			"Information Security Technician",
+			"Network Administrator"
+		]
+	},
+	{
+		slug: "bachelor-of-software-engineering-hons",
+		title: "Bachelor of Software Engineering (Hons)",
+		schoolSlug: "information-technology",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus", "Work-Based Learning"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		featured: true,
+		modules: [
+			"Distributed Architecture",
+			"Automated Testing & CI/CD",
+			"Human-Computer Interaction",
+			"Industry Studio Project"
+		],
+		careers: [
+			"Full-Stack Engineer",
+			"Systems Architect",
+			"DevOps Engineer"
+		]
+	},
+	{
+		slug: "bachelor-of-computer-science-data-science-hons",
+		title: "Bachelor of Computer Science (Data Science) (Hons)",
+		schoolSlug: "information-technology",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Statistical Inference",
+			"Data Pipelines & Warehousing",
+			"Applied Machine Learning",
+			"Ethics in Automated Decisions"
+		],
+		careers: [
+			"Data Scientist",
+			"Machine Learning Engineer",
+			"Analytics Engineer"
+		]
+	},
+	{
+		slug: "bachelor-of-information-technology-cloud-hons",
+		title: "Bachelor of Information Technology (Cloud & Networks) (Hons)",
+		schoolSlug: "information-technology",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Enterprise Networking",
+			"Cloud Infrastructure Security",
+			"Container Orchestration",
+			"Disaster Recovery"
+		],
+		careers: [
+			"Cloud Engineer",
+			"Site Reliability Engineer",
+			"Infrastructure Architect"
+		]
+	},
+	{
+		slug: "master-of-information-technology",
+		title: "Master of Information Technology",
+		schoolSlug: "information-technology",
+		level: "Master's",
+		duration: "1.5 Years",
+		credits: 40,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: "MQA/FA16152",
+		modules: [
+			"Enterprise Systems Architecture",
+			"Cyber Risk Management",
+			"Applied Research Methods",
+			"Master’s Project"
+		],
+		careers: [
+			"IT Director",
+			"Principal Systems Architect",
+			"Security Lead"
+		]
+	},
+	{
+		slug: "phd-in-computing",
+		title: "Doctor of Philosophy (PhD) in Computing",
+		schoolSlug: "information-technology",
+		level: "PhD",
+		duration: "3 Years (Full-time)",
+		credits: null,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Doctoral Seminar",
+			"Empirical Computing Methods",
+			"Proposal Defence",
+			"Viva Voce"
+		],
+		careers: [
+			"Research Scientist",
+			"University Lecturer",
+			"Chief Technologist"
+		]
+	},
+	{
+		slug: "diploma-in-pharmacy",
+		title: "Diploma in Pharmacy",
+		schoolSlug: "healthcare",
+		level: "Diploma",
+		duration: "3 Years (6 Semesters + Clinical)",
+		credits: 94,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		featured: true,
+		modules: [
+			"Pharmaceutics & Compounding",
+			"Pharmacology & Therapeutics",
+			"Hospital Pharmacy Practicum",
+			"Malaysian Poisons Act & Ethics"
+		],
+		careers: [
+			"Pharmacy Assistant (Hospital & Community)",
+			"Pharmaceutical QA Technician",
+			"Clinical Supply Coordinator"
+		]
+	},
+	{
+		slug: "diploma-in-physiotherapy",
+		title: "Diploma in Physiotherapy",
+		schoolSlug: "healthcare",
+		level: "Diploma",
+		duration: "3 Years (6 Semesters + Clinical)",
+		credits: 94,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Musculoskeletal Anatomy",
+			"Electrotherapy & Rehabilitation",
+			"Cardiorespiratory Care",
+			"Hospital Clinical Placement"
+		],
+		careers: [
+			"Physiotherapist",
+			"Rehabilitation Specialist",
+			"Sports Therapy Practitioner"
+		]
+	},
+	{
+		slug: "diploma-in-medical-laboratory-technology",
+		title: "Diploma in Medical Laboratory Technology",
+		schoolSlug: "healthcare",
+		level: "Diploma",
+		duration: "3 Years (6 Semesters + Clinical)",
+		credits: 94,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Clinical Haematology",
+			"Medical Microbiology",
+			"Chemical Pathology",
+			"Diagnostic Quality Assurance"
+		],
+		careers: ["Medical Laboratory Technologist", "Clinical Diagnostics Analyst"]
+	},
+	{
+		slug: "diploma-in-healthcare-management",
+		title: "Diploma in Healthcare Management",
+		schoolSlug: "healthcare",
+		level: "Diploma",
+		duration: "2.5 Years (7 Semesters)",
+		credits: 90,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Hospital Operations",
+			"Health Information & PDPA Compliance",
+			"Medical Billing & Insurance Governance",
+			"Public Health Policy"
+		],
+		careers: [
+			"Hospital Administration Officer",
+			"Clinic Operations Manager",
+			"Health Records Supervisor"
+		]
+	},
+	{
+		slug: "diploma-in-environmental-health",
+		title: "Diploma in Environmental Health",
+		schoolSlug: "healthcare",
+		level: "Diploma",
+		duration: "3 Years",
+		credits: 92,
+		modes: ["On Campus"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Occupational Hygiene",
+			"Water & Food Safety Inspection",
+			"Vector Control",
+			"Public Health Legislation"
+		],
+		careers: ["Environmental Health Officer", "HSE Compliance Inspector"]
+	},
+	{
+		slug: "bachelor-of-healthcare-administration-hons",
+		title: "Bachelor of Healthcare Administration (Hons)",
+		schoolSlug: "healthcare",
+		level: "Bachelor's",
+		duration: "3 Years (9 Semesters)",
+		credits: 120,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Healthcare Quality Accreditation",
+			"Health Economics",
+			"Clinical Governance",
+			"Hospital Practicum"
+		],
+		careers: ["Healthcare Operations Manager", "Quality & Patient Safety Lead"]
+	},
+	{
+		slug: "master-of-public-health-management",
+		title: "Master of Public Health Management",
+		schoolSlug: "healthcare",
+		level: "Master's",
+		duration: "1.5 Years",
+		credits: 42,
+		modes: ["On Campus", "Open & Distance Learning (ODL)"],
+		feeMyrPerYear: null,
+		feeUsdPerYear: null,
+		mqaCode: null,
+		modules: [
+			"Epidemiology & Biostatistics",
+			"Health Systems Policy",
+			"Community Health Evaluation",
+			"Applied Research Project"
+		],
+		careers: [
+			"Public Health Manager",
+			"Health Policy Researcher",
+			"NGO Health Director"
+		]
+	}
+];
+function getSchoolPhoto(schoolSlug: string) {
+	switch (schoolSlug) {
+		case "visual-communication":
+		case "built-environment": return {
+			src: EDITORIAL_PHOTOS.designStudio.src,
+			caption: EDITORIAL_PHOTOS.designStudio.caption,
+			placeholder: "[PHOTO — 16:9] Teaching and studio spaces, USJ 1 campus"
+		};
+		case "hospitality-tourism": return {
+			src: EDITORIAL_PHOTOS.culinaryKitchen.src,
+			caption: EDITORIAL_PHOTOS.culinaryKitchen.caption,
+			placeholder: "[PHOTO — 16:9] Students on the USJ 1 campus"
+		};
+		case "healthcare": return {
+			src: EDITORIAL_PHOTOS.pharmacyLab.src,
+			caption: EDITORIAL_PHOTOS.pharmacyLab.caption,
+			placeholder: "[PHOTO — 16:9] Students during a community service initiative"
+		};
+		case "business-management-accounting":
+		case "education-language-general-studies": return {
+			src: EDITORIAL_PHOTOS.libraryCommons.src,
+			caption: EDITORIAL_PHOTOS.libraryCommons.caption,
+			placeholder: "[PHOTO — 16:9] Seminar discussion and learning commons, USJ 1 campus"
+		};
+		default: return {
+			src: EDITORIAL_PHOTOS.designStudio.src,
+			caption: EDITORIAL_PHOTOS.designStudio.caption,
+			placeholder: "[PHOTO — 16:9] Teaching and computing spaces, USJ 1 campus"
+		};
+	}
+}
+export const PROGRAMMES: Programme[] = RAW_62_PROGRAMMES.map((item: (typeof RAW_62_PROGRAMMES)[number]) => {
+	const media = getSchoolPhoto(item.schoolSlug);
+	const englishRequirement = item.level === "Foundation" || item.level === "Certificate" ? "IELTS 4.5 / MUET Band 2.5 or PILC Placement" : item.level === "Diploma" ? "IELTS 5.0 / MUET Band 3.0 or PILC Intensive English" : item.level === "Bachelor's" ? "IELTS 5.5–6.0 / MUET Band 3.5 or equivalent" : "IELTS 6.0 / MUET Band 4.0 or equivalent";
+	const entryRoutes = item.level === "Diploma" ? [
+		"SPM / O-Level with minimum 3 credits (subject requirements apply)",
+		"UEC Grade B in 3 subjects",
+		"Recognised Certificate (MQF Level 3) with CGPA 2.00",
+		"APEL (A) T-4 pathway for working adults"
+	] : item.level === "Bachelor's" ? [
+		"STPM / A-Level / Foundation / Matriculation with CGPA ≥ 2.00",
+		"Recognised Diploma (MQF Level 4) with credit transfer review",
+		"APEL (A) T-6 assessment pathway"
+	] : item.level === "Foundation" || item.level === "Certificate" ? ["SPM / O-Level with minimum 5 credits (Foundation) or 1–3 credits (Certificate)", "Equivalent international secondary qualification verified by Admissions"] : ["Recognised Bachelor’s or Master’s degree with minimum CGPA 2.50–2.75", "Relevant work experience assessment via APEL (A) T-7 where eligible"];
+	return {
+		slug: item.slug,
+		title: item.title,
+		schoolSlug: item.schoolSlug,
+		level: item.level as StudyLevel,
+		duration: item.duration,
+		credits: item.credits,
+		modes: item.modes as StudyMode[],
+		intakes: [
+			"January",
+			"May",
+			"September"
+		],
+		mqaCode: item.mqaCode,
+		feeMyrPerYear: item.feeMyrPerYear,
+		feeUsdPerYear: item.feeUsdPerYear,
+		depositMyr: 0,
+		englishRequirement,
+		entryRoutes,
+		semesters: [
+			{
+				semester: "Year 1 · Core Foundations",
+				modules: item.modules.slice(0, 2)
+			},
+			{
+				semester: "Year 2 · Studio, Lab & Practice",
+				modules: item.modules.slice(2)
+			},
+			{
+				semester: "Final Year · Capstone & Industry Placement",
+				modules: ["Applied Project / Practicum", "Professional Ethics & MPU"]
+			}
+		],
+		careers: item.careers,
+		featured: item.featured,
+		photoSlot: media.src,
+		photoCaption: media.caption,
+		photoPlaceholder: media.placeholder
+	};
+});
