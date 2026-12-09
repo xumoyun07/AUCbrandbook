@@ -144,27 +144,34 @@ export function ProgrammesIndex({
 
   return (
     <div className="ds-section mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-      {/* Photo-led header band (21:9 desktop / 16:9 mobile) */}
-      <EditorialPhoto
-        src={EDITORIAL_PHOTOS.libraryCommons.src}
-        alt={EDITORIAL_PHOTOS.libraryCommons.alt}
-        caption="Learning commons and academic advisory gallery, USJ 1 campus."
-        ratio="band"
-      />
-
-      <div className="mt-8 flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 md:flex-row md:items-end">
-        <div>
-          <p className="text-xs font-medium text-[var(--accent)]">
-            {lang === 'ms' ? 'Katalog Rasmi · 62 Program · 8 Sekolah' : 'Official Catalogue · 62 Programmes · 8 Schools'}
-          </p>
-          <h1 className="mt-1.5 font-serif text-3xl font-normal text-[var(--text-primary)] sm:text-4xl">
-            {lang === 'ms' ? 'Semua Program Pengajian' : 'All Academic Programmes'}
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
-            {lang === 'ms'
-              ? 'Setiap halaman memaparkan yuran RM/USD, kemasukan, tempoh, mod pengajian dan rujukan MQA. Fakta yang belum disahkan ditanda jelas sebagai "Sedang disahkan".'
-              : 'Every programme page reads as structured data: entry requirements, intakes, duration, study modes, and MQA reference. Fee details are shared with your offer and inside the applicant portal.'}
-          </p>
+      {/* Operational Utility Bar & Quick Study-Level Segmented Controls */}
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 lg:flex-row lg:items-center">
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={lang === 'ms' ? 'Tapis mengikut tahap' : 'Filter by study level'}>
+          <button
+            type="button"
+            onClick={() => setLevelFilter('all')}
+            className={`ds-control border px-3 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors cursor-pointer whitespace-nowrap ${
+              levelFilter === 'all'
+                ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            {lang === 'ms' ? 'Semua (62)' : 'All (62)'}
+          </button>
+          {LEVELS.map((lvl) => (
+            <button
+              key={lvl}
+              type="button"
+              onClick={() => setLevelFilter(lvl)}
+              className={`ds-control border px-3 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap ${
+                levelFilter === lvl
+                  ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {lvl}
+            </button>
+          ))}
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
@@ -173,7 +180,7 @@ export function ProgrammesIndex({
             type="button"
             onClick={() => setCompareOpen((v) => !v)}
             disabled={shortlistedProgrammes.length === 0}
-            className="ds-control inline-flex items-center gap-2 border border-[var(--text-primary)] bg-[var(--bg-surface)] px-4 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] disabled:opacity-40 whitespace-nowrap"
+            className="ds-control inline-flex items-center gap-2 border border-[var(--text-primary)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] uppercase tracking-[0.1em] font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] disabled:opacity-40 whitespace-nowrap cursor-pointer transition-colors"
           >
             <Columns2 className="h-4 w-4" aria-hidden="true" />
             <span>
@@ -183,11 +190,14 @@ export function ProgrammesIndex({
         </div>
       </div>
 
-      {/* Gemini Semantic Matcher Bar */}
-      <div className="mt-6 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      {/* Smart Career & Interest Semantic Matcher Bar */}
+      <div className="mt-6 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex-1">
-            <label htmlFor="semantic-programme-input" className="block text-xs font-medium text-[var(--text-primary)]">
+            <label
+              htmlFor="semantic-programme-input"
+              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent)]"
+            >
               {lang === 'ms'
                 ? 'Padanan Semantik Kerjaya & Minat'
                 : 'Smart Career & Interest Match'}
@@ -197,27 +207,32 @@ export function ProgrammesIndex({
               type="text"
               value={semanticQuery}
               onChange={(e) => setSemanticQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && semanticQuery.trim().length >= 3) {
+                  void runSemanticSearch();
+                }
+              }}
               placeholder={
                 lang === 'ms'
                   ? 'Contoh: Saya minat seni bina hijau, hospitaliti dapur atau keselamatan siber...'
                   : 'e.g., I want to work in hospital compounding labs or design sustainable buildings...'
               }
-              className="ds-control mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]"
+              className="ds-control mt-2 w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]"
             />
           </div>
-          <div className="flex items-center gap-2 sm:self-end">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={runSemanticSearch}
               disabled={semanticLoading || semanticQuery.trim().length < 3}
-              className="ds-control inline-flex items-center gap-2 bg-[var(--accent-solid)] px-4 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] disabled:opacity-45 whitespace-nowrap"
+              className="ds-control inline-flex items-center gap-2 bg-[var(--accent-solid)] px-4 font-mono text-[11px] uppercase tracking-[0.1em] font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] disabled:opacity-45 whitespace-nowrap cursor-pointer"
             >
               {semanticLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               ) : (
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
               )}
-              <span>{lang === 'ms' ? 'Susun Mengikut Padanan' : 'Rank 62 Programmes'}</span>
+              <span>{lang === 'ms' ? 'Susun Padanan' : 'Rank 62 Programmes'}</span>
             </button>
             {semanticScores && (
               <button
@@ -226,7 +241,7 @@ export function ProgrammesIndex({
                   setSemanticScores(null);
                   setSemanticQuery('');
                 }}
-                className="ds-control inline-flex items-center border border-[var(--border-strong)] px-3 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="ds-control inline-flex items-center border border-[var(--border-strong)] px-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 Reset
               </button>
@@ -471,45 +486,53 @@ export function ProgrammesIndex({
           </button>
         </div>
       ) : (
-        /* Single scannable rows on mobile, structured tabular rows on desktop */
-        <div id="programmes-results" className="divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
-          {pager.items.map((p) => {
+        /* Numbered editorial monograph rows */
+        <div id="programmes-results" className="divide-y divide-[var(--border-subtle)] border border-t-0 border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          {pager.items.map((p, idx) => {
             const school = STATIC_SCHOOLS.find((s) => s.slug === p.schoolSlug);
             const saved = shortlist.includes(p.slug);
             const semanticScore = semanticScores?.[p.slug];
+            const rowNum = String(pager.from + idx).padStart(2, '0');
             return (
               <div
                 key={p.slug}
-                className="ds-row ds-cell flex flex-col gap-3 hover:bg-[var(--bg-page)] transition-colors sm:flex-row sm:items-center sm:justify-between"
+                className="ds-row ds-cell flex flex-col gap-3 hover:bg-[var(--bg-surface-alt)] transition-colors sm:flex-row sm:items-center sm:justify-between"
               >
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-secondary)]">
-                    <span className="font-medium text-[var(--text-primary)]">{p.level}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{school?.shortName}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{p.duration}</span>
-                    <span aria-hidden="true" className="hidden md:inline">·</span>
-                    <span className="hidden md:inline">{p.modes.join(' / ')}</span>
-                    {semanticScore !== undefined && semanticScore > 0 && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono text-[var(--accent)] tabular-nums">
-                          {Math.round(semanticScore * 100)}% semantic match
-                        </span>
-                      </>
-                    )}
+                <div className="flex min-w-0 flex-1 items-start gap-4">
+                  <span className="mt-1 hidden font-mono text-xs tabular-nums text-[var(--accent)] sm:inline-block sm:w-7 shrink-0">
+                    {rowNum}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-secondary)]">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--accent)]">
+                        {p.level}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{school?.shortName}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{p.duration}</span>
+                      <span aria-hidden="true" className="hidden md:inline">·</span>
+                      <span className="hidden md:inline">{p.modes.join(' / ')}</span>
+                      {semanticScore !== undefined && semanticScore > 0 && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-mono text-[var(--accent)] tabular-nums">
+                            {Math.round(semanticScore * 100)}% semantic match
+                          </span>
+                        </>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onSelectProgramme(p.slug)}
+                      className="mt-1 text-left font-serif text-lg sm:text-xl font-normal text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                    >
+                      {p.title}
+                    </button>
+                    <p className="mt-0.5 text-[11px] text-[var(--text-secondary)] font-mono tracking-[0.04em]">
+                      MQA REF · {p.mqaCode ?? t.tbc}
+                    </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onSelectProgramme(p.slug)}
-                    className="mt-1 text-left text-base font-semibold text-[var(--text-primary)] hover:text-[var(--accent)]"
-                  >
-                    {p.title}
-                  </button>
-                  <p className="mt-0.5 text-xs text-[var(--text-secondary)] font-mono">
-                    MQA Ref: {p.mqaCode ?? t.tbc}
-                  </p>
                 </div>
 
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
@@ -517,7 +540,7 @@ export function ProgrammesIndex({
                     <button
                       type="button"
                       onClick={() => onStartApply(p.slug)}
-                      className="ds-control inline-flex items-center bg-[var(--accent-solid)] px-3.5 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] whitespace-nowrap"
+                      className="ds-control inline-flex items-center bg-[var(--accent-solid)] px-3.5 font-mono text-[11px] uppercase tracking-[0.1em] font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] whitespace-nowrap cursor-pointer"
                     >
                       {t.applyNow}
                     </button>
@@ -525,7 +548,7 @@ export function ProgrammesIndex({
                       type="button"
                       onClick={() => onToggleShortlist(p.slug)}
                       aria-label={saved ? `Remove ${p.title} from shortlist` : `Save ${p.title} to shortlist`}
-                      className={`ds-control inline-flex min-w-[var(--control-h)] items-center justify-center border ${
+                      className={`ds-control inline-flex min-w-[var(--control-h)] items-center justify-center border cursor-pointer ${
                         saved
                           ? 'border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent)]'
                           : 'border-[var(--border-strong)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
@@ -536,9 +559,9 @@ export function ProgrammesIndex({
                     <button
                       type="button"
                       onClick={() => onSelectProgramme(p.slug)}
-                      className="ds-control inline-flex items-center gap-1 border border-[var(--text-primary)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] whitespace-nowrap"
+                      className="ds-control inline-flex items-center gap-1 border border-[var(--text-primary)] px-3.5 font-mono text-[11px] uppercase tracking-[0.1em] font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] whitespace-nowrap cursor-pointer transition-colors"
                     >
-                      <span>{lang === 'ms' ? 'Lihat' : 'View'}</span>
+                      <span>{lang === 'ms' ? 'Lihat' : 'Dossier'}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
@@ -564,6 +587,16 @@ export function ProgrammesIndex({
           onNext={pager.next}
         />
       )}
+
+      {/* Documentary Architectural Rest Band */}
+      <div className="mt-12">
+        <EditorialPhoto
+          src={EDITORIAL_PHOTOS.libraryCommons.src}
+          alt={EDITORIAL_PHOTOS.libraryCommons.alt}
+          caption="Fig. 01 — Learning commons and academic advisory gallery, Lot 13 USJ 1 campus."
+          ratio="band"
+        />
+      </div>
     </div>
   );
 }

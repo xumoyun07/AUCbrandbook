@@ -223,11 +223,11 @@ export function DesignSystemView({
 
   return (
     <div className="ds-section mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-      {/* HEADER & LIVE SYSTEM READOUT */}
-      <header className="border-b border-[var(--border-subtle)] pb-8">
+      {/* LIVE SYSTEM TELEMETRY & SECTION RAIL */}
+      <div className="border-b border-[var(--border-subtle)] pb-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
-            AUC One · Design System Reference
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+            Single Semantic Token Source · 18 Public Templates · 134 Portal Screens
           </p>
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
             <span className="border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-primary)]">
@@ -242,15 +242,8 @@ export function DesignSystemView({
           </div>
         </div>
 
-        <h1 className="mt-3 max-w-4xl font-serif text-3xl font-normal tracking-tight text-[var(--text-primary)] sm:text-5xl">
-          Foundations, Components, Patterns &amp; Token Architecture
-        </h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          Single semantic token source powering all 18 public website templates and 134 platform screens of ALFA University College. Theme (<code className="font-mono text-xs text-[var(--text-primary)]">data-theme</code>) and density (<code className="font-mono text-xs text-[var(--text-primary)]">data-density</code>) operate independently with zero CSS filter hacks and zero duplicated component trees.
-        </p>
-
         {/* SECTION NAVIGATION RAIL */}
-        <nav aria-label="Design system sections" className="mt-6 flex flex-wrap items-center gap-2">
+        <nav aria-label="Design system sections" className="mt-5 flex flex-wrap items-center gap-2">
           {[
             { href: '#ds-foundations', label: '01. Foundations' },
             { href: '#ds-components', label: '02. Components' },
@@ -274,7 +267,7 @@ export function DesignSystemView({
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </nav>
-      </header>
+      </div>
 
       {/* ==================================================================== */}
       {/* SECTION 01: FOUNDATIONS                                              */}

@@ -2,6 +2,7 @@ import React from 'react';
 import { INSTITUTION_PROFILE } from '../../data/catalog';
 import { COPY, type Language } from '../../data/i18n';
 import type { ResolvedTheme } from '../../utils/theme';
+import { AlfaArchitecturalField } from './AlfaArchitecturalField';
 import { AlfaDeltaMark } from './AlfaBrandMarks';
 import { BRANDBOOK_CHAPTERS } from './BrandbookChrome';
 
@@ -11,7 +12,12 @@ interface ChapterSpec {
   eyebrowMs: string;
   titleEn: string;
   titleMs: string;
+  deckEn: string;
+  deckMs: string;
+  metaEn: string;
+  metaMs: string;
   nextId: string;
+  isDetail?: boolean;
 }
 
 const CHAPTER_SPECS: Record<string, ChapterSpec> = {
@@ -21,15 +27,26 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 01 · KATALOG AKADEMIK MQA',
     titleEn: 'Sixty-Two Accredited Programmes.',
     titleMs: 'Enam Puluh Dua Program Diakreditasi.',
+    deckEn:
+      'Every programme reads as structured institutional data: MQA accreditation references, entry routes, study modes, intakes, and studio facilities across all eight schools.',
+    deckMs:
+      'Setiap program disusun sebagai data institusi yang jelas: rujukan MQA, syarat kemasukan, mod pengajian, pengambilan dan kemudahan studio merentas lapan sekolah.',
+    metaEn: '62 MQA PROGRAMMES · 08 SCHOOLS · JAN · MAY · SEP INTAKES',
+    metaMs: '62 PROGRAM MQA · 08 SEKOLAH · PENGAMBILAN JAN · MEI · SEP',
     nextId: 'schools',
   },
   programme: {
     index: '01',
-    eyebrowEn: 'CHAPTER 01 · PROGRAMME SPECIFICATION',
-    eyebrowMs: 'BAB 01 · SPESIFIKASI PROGRAM',
+    eyebrowEn: 'CHAPTER 01 · PROGRAMME SPECIFICATION DOSSIER',
+    eyebrowMs: 'BAB 01 · DOSIR SPESIFIKASI PROGRAM',
     titleEn: 'Curriculum & Entry Dossier.',
     titleMs: 'Dosir Kurikulum & Syarat Kemasukan.',
+    deckEn: 'Verified syllabus stages, entry qualifications, MQA reference, and career outcomes.',
+    deckMs: 'Struktur semester, kelayakan masuk, rujukan MQA dan prospek kerjaya.',
+    metaEn: 'MQA VERIFIED SPECIFICATION · USJ 1, SUBANG JAYA',
+    metaMs: 'SPESIFIKASI DISAHKAN MQA · USJ 1, SUBANG JAYA',
     nextId: 'admissions',
+    isDetail: true,
   },
   search: {
     index: '01',
@@ -37,6 +54,10 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 01 · CARIAN KATALOG',
     titleEn: 'Programme Index & Search.',
     titleMs: 'Indeks & Carian Program.',
+    deckEn: 'Filter and rank all 62 MQA-accredited programmes by discipline, level, study mode, or career ambition.',
+    deckMs: 'Tapis dan susun semua 62 program bertauliah MQA mengikut bidang, tahap, mod pengajian atau kerjaya.',
+    metaEn: '62 MQA PROGRAMMES · SEMANTIC & FACETED INDEX',
+    metaMs: '62 PROGRAM MQA · INDEKS SEMANTIK & PENAPIS',
     nextId: 'schools',
   },
   schools: {
@@ -45,15 +66,26 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 02 · FAKULTI AKADEMIK',
     titleEn: 'Eight Specialist Schools.',
     titleMs: 'Lapan Sekolah Khusus.',
+    deckEn:
+      'From our 1998 founding design studios to clinical pharmacy, engineering, culinary arts, hospitality, education, business, and computing under one USJ 1 roof.',
+    deckMs:
+      'Daripada asal-usul studio reka bentuk 1998 hingga farmasi klinikal, kejuruteraan, kulinari, hospitaliti, pendidikan, perniagaan dan pengkomputeran di USJ 1.',
+    metaEn: '08 SPECIALIST SCHOOLS · 62 PROGRAMMES · 3,276 SCHOLARS',
+    metaMs: '08 SEKOLAH KHUSUS · 62 PROGRAM · 3,276 PELAJAR',
     nextId: 'admissions',
   },
   school: {
     index: '02',
     eyebrowEn: 'CHAPTER 02 · SCHOOL MONOGRAPH',
     eyebrowMs: 'BAB 02 · MONOGRAF SEKOLAH',
-    titleEn: 'Studios, Leadership & Pathways.',
+    titleEn: 'Studios, Deanery & Pathways.',
     titleMs: 'Studio, Kepimpinan & Laluan.',
+    deckEn: 'Faculty leadership, teaching studios, and accredited academic qualifications.',
+    deckMs: 'Kepimpinan fakulti, studio pengajaran dan kelayakan akademik bertauliah.',
+    metaEn: 'FACULTY MONOGRAPH · USJ 1 STANDALONE CAMPUS',
+    metaMs: 'MONOGRAF FAKULTI · KAMPUS USJ 1',
     nextId: 'programmes',
+    isDetail: true,
   },
   admissions: {
     index: '03',
@@ -61,6 +93,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 03 · KEMASUKAN TEMPATAN & EMGS',
     titleEn: 'Clear Entry Routes. Zero Lost Paperwork.',
     titleMs: 'Laluan Kemasukan Jelas & Teratur.',
+    deckEn:
+      'One structured admissions pipeline inside AUC One — covering Malaysian SPM/STPM/UEC entry, International EMGS eVAL visa progression, English placement, and MQA APEL.',
+    deckMs:
+      'Satu aliran permohonan bersepadu dalam AUC One — merangkumi kemasukan tempatan, visa EMGS antarabangsa, penempatan Bahasa Inggeris dan laluan APEL MQA.',
+    metaEn: 'JAN · MAY · SEP INTAKES · 40+ NATIONALITIES · UNIFIED EMGS',
+    metaMs: 'PENGAMBILAN JAN · MEI · SEP · 40+ NEGARA · EMGS BERSEPADU',
     nextId: 'fees',
   },
   fees: {
@@ -69,6 +107,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 04 · TADBIR URUS YURAN & BILLPLZ',
     titleEn: 'Hosted Billplz Settlement & Funding.',
     titleMs: 'Pembayaran Rasmi Billplz & Pembiayaan.',
+    deckEn:
+      'Tuition, deposit, and registration details are issued privately with your formal offer letter and settled strictly via Billplz hosted checkout with zero card storage.',
+    deckMs:
+      'Butiran yuran pengajian dan deposit diberikan bersama surat tawaran rasmi serta diselesaikan melalui gerbang rasmi Billplz tanpa penyimpanan kad.',
+    metaEn: 'BILLPLZ HOSTED FPX · PTPTN & MERIT SCHOLARSHIPS · MYR / USD',
+    metaMs: 'FPX RASMI BILLPLZ · PTPTN & BIASISWA MERIT · MYR / USD',
     nextId: 'news',
   },
   news: {
@@ -77,6 +121,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 05 · ARKIB INSTITUSI',
     titleEn: 'Dispatches from USJ 1.',
     titleMs: 'Laporan Rasmi Kampus USJ 1.',
+    deckEn:
+      'The complete canonical chronicle of ALFA University College milestones, UN SDG 4 & 5 initiatives, studio showcases, and international collaborations.',
+    deckMs:
+      'Kronik rasmi pencapaian Kolej Universiti ALFA, inisiatif SDG 4 & 5, pameran studio dan kerjasama akademik antarabangsa.',
+    metaEn: '163 ARCHIVED DISPATCHES · VERIFIED INSTITUTIONAL RECORD',
+    metaMs: '163 LAPORAN ARKIB · REKOD INSTITUSI DISAHKAN',
     nextId: 'about',
   },
   article: {
@@ -85,7 +135,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 05 · LAPORAN ARKIB',
     titleEn: 'Institutional Record.',
     titleMs: 'Rekod Berita Institusi.',
+    deckEn: 'Published institutional dispatch preserved in the canonical USJ 1 archive.',
+    deckMs: 'Laporan rasmi institusi yang dipelihara dalam arkib USJ 1.',
+    metaEn: 'ALFA UNIVERSITY COLLEGE · CANONICAL DISPATCH',
+    metaMs: 'KOLEJ UNIVERSITI ALFA · LAPORAN KANONIKAL',
     nextId: 'news',
+    isDetail: true,
   },
   about: {
     index: '06',
@@ -93,6 +148,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 06 · WARISAN SEJAK 1998',
     titleEn: 'Governance, Leadership & Rankings.',
     titleMs: 'Tadbir Urus, Kepimpinan & Pengiktirafan.',
+    deckEn:
+      'Founded in 1998 as Alif Creative Academy, upgraded to University College status in 2021, and established in 2025 at our standalone USJ 1 Subang Jaya campus.',
+    deckMs:
+      'Diasaskan pada 1998 sebagai Alif Creative Academy, dinaik taraf ke Kolej Universiti pada 2021 dan beroperasi di kampus USJ 1 Subang Jaya pada 2025.',
+    metaEn: 'EST. 1998 · MOHE DKU047(B) · TOP 5 PRIVATE MY (UN SDG 4)',
+    metaMs: 'SEJAK 1998 · KPT DKU047(B) · TOP 5 SWASTA MY (SDG 4)',
     nextId: 'research',
   },
   research: {
@@ -101,6 +162,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 07 · PUSAT PENGURUSAN PENYELIDIKAN',
     titleEn: 'Applied Inquiry & Doctoral Supervision.',
     titleMs: 'Penyelidikan Gunaan & Penyeliaan Doktor Falsafah.',
+    deckEn:
+      'Guided by UN SDG 4 (Quality Education) and SDG 5 (Gender Equality), linking postgraduate researchers with Southeast Asian design, health, and enterprise.',
+    deckMs:
+      'Berpandukan SDG 4 dan SDG 5, menghubungkan penyelidik pascasiswazah dengan bidang reka bentuk, kesihatan dan industri Asia Tenggara.',
+    metaEn: '32.2% POSTGRADUATE COHORT · RMC · OPEN EDUCATIONAL RESOURCES',
+    metaMs: '32.2% KOHORT PASCASISWAZAH · RMC · SUMBER PENDIDIKAN TERBUKA',
     nextId: 'campus-life',
   },
   'campus-life': {
@@ -109,6 +176,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 08 · KAMPUS BERDIRI SENDIRI USJ 1',
     titleEn: 'Studios, Labs, Residence & Transit.',
     titleMs: 'Studio, Makmal, Kediaman & Transit.',
+    deckEn:
+      'Our standalone Lot 13 Persiaran Kewajipan campus brings together 1,601 Malaysian and 1,675 international scholars across specialist studios, kitchens, labs, and lounges.',
+    deckMs:
+      'Kampus berdiri sendiri di Lot 13 Persiaran Kewajipan menghimpunkan 1,601 pelajar tempatan dan 1,675 pelajar antarabangsa di studio, dapur latihan dan makmal.',
+    metaEn: '48.9% MALAYSIAN · 51.1% INTERNATIONAL · USJ 7 LRT & BRT',
+    metaMs: '48.9% MALAYSIA · 51.1% ANTARABANGSA · LRT USJ 7 & BRT',
     nextId: 'language-centre',
   },
   'language-centre': {
@@ -117,6 +190,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 09 · PUSAT BAHASA PILC',
     titleEn: 'Cambridge-Aligned Academic English.',
     titleMs: 'Bahasa Inggeris Akademik Selaras Cambridge.',
+    deckEn:
+      'Structured diagnostic placement and intensive academic English progression preparing incoming scholars for Diploma, Degree, and Postgraduate study.',
+    deckMs:
+      'Penempatan diagnostik dan kursus intensif Bahasa Inggeris akademik bagi menyediakan pelajar untuk pengajian Diploma, Ijazah dan Pascasiswazah.',
+    metaEn: 'LEVELS 1–4 · 12 WEEKS PER LEVEL · IELTS & MUET READINESS',
+    metaMs: 'TAHAP 1–4 · 12 MINGGU SETIAP TAHAP · PERSEDIAAN IELTS & MUET',
     nextId: 'agents',
   },
   agents: {
@@ -125,6 +204,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 10 · RANGKAIAN EJEN RASMI',
     titleEn: 'Immutable Referral & EMGS Readiness.',
     titleMs: 'Rekod Rujukan Kekal & Kesediaan EMGS.',
+    deckEn:
+      'Authorised international recruitment representatives submit student applications, manage checklists, and track live EMGS progress in AUC One.',
+    deckMs:
+      'Wakil pengambilan antarabangsa bertauliah menghantar permohonan pelajar, mengurus senarai semak dan menjejak status EMGS secara langsung dalam AUC One.',
+    metaEn: 'REPRESENTATIVE ONBOARDING (G11) · PDPA 2010 VERIFIED',
+    metaMs: 'PENDAFTARAN WAKIL (G11) · DISAHKAN PDPA 2010',
     nextId: 'contact',
   },
   contact: {
@@ -133,6 +218,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 11 · KOORDINAT & PERTANYAAN',
     titleEn: 'Lot 13, Persiaran Kewajipan, USJ 1.',
     titleMs: 'Lot 13, Persiaran Kewajipan, USJ 1.',
+    deckEn:
+      'Direct campus directory, Kelana Jaya LRT & Sunway BRT transit routes, and PDPA-compliant admissions enquiry routing to the USJ 1 registrar desk.',
+    deckMs:
+      'Direktori kampus, laluan transit LRT Kelana Jaya & BRT Sunway, serta saluran pertanyaan kemasukan patuh PDPA ke kampus USJ 1.',
+    metaEn: '3°03\'N · 101°35\'E · +603-5631 9208 · ENQUIRY@ALFA.EDU.MY',
+    metaMs: '3°03\'N · 101°35\'E · +603-5631 9208 · ENQUIRY@ALFA.EDU.MY',
     nextId: 'design-system',
   },
   'design-system': {
@@ -141,6 +232,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 12 · SISTEM VISUAL AUC ONE',
     titleEn: 'Tokens, Contrast Audit & Density.',
     titleMs: 'Token, Audit Kontras & Ketumpatan.',
+    deckEn:
+      'Live semantic token specification powering all 18 public brandbook templates and 134 AUC One platform screens across Light, Dark, Comfortable, and Compact modes.',
+    deckMs:
+      'Spesifikasi token semantik langsung yang memacu semua 18 templat awam dan 134 skrin portal AUC One dalam mod Cerah, Gelap, Selesa dan Padat.',
+    metaEn: '50 / 50 WCAG 2.1 CONTRAST PAIRS · DUAL THEME · DUAL DENSITY',
+    metaMs: '50 / 50 PASANGAN KONTRAS WCAG · DWI-TEMA · DWI-KETUMPATAN',
     nextId: 'accessibility',
   },
   foundations: {
@@ -149,6 +246,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 12 · SISTEM VISUAL AUC ONE',
     titleEn: 'Tokens, Contrast Audit & Density.',
     titleMs: 'Token, Audit Kontras & Ketumpatan.',
+    deckEn:
+      'Live semantic token specification powering all 18 public brandbook templates and 134 AUC One platform screens.',
+    deckMs:
+      'Spesifikasi token semantik langsung untuk semua templat awam dan skrin portal AUC One.',
+    metaEn: '50 / 50 WCAG 2.1 CONTRAST PAIRS · DUAL THEME · DUAL DENSITY',
+    metaMs: '50 / 50 PASANGAN KONTRAS WCAG · DWI-TEMA · DWI-KETUMPATAN',
     nextId: 'accessibility',
   },
   accessibility: {
@@ -157,6 +260,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 13 · WCAG 2.2 AA & SENI BINA MUDAH ALIH',
     titleEn: 'Inclusive Engineering Specification.',
     titleMs: 'Spesifikasi Kejuruteraan Inklusif.',
+    deckEn:
+      'Documented contrast verification, keyboard zero-trap landmarks, 44×44px touch floors, and composed mobile rationales across every public and portal template.',
+    deckMs:
+      'Pengesahan kontras, navigasi papan kekunci tanpa perangkap, sasaran sentuhan 44×44px dan rasional susun atur mudah alih.',
+    metaEn: 'WCAG 2.2 AA · 44×44PX TOUCH FLOOR · REDUCED MOTION SAFE',
+    metaMs: 'WCAG 2.2 AA · SASARAN 44×44PX · SELAMAT GERAKAN TERHAD',
     nextId: 'home',
   },
   privacy: {
@@ -165,6 +274,12 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 13 · PEMATUHAN STATUTORI',
     titleEn: 'PDPA 2010 Data Governance Notice.',
     titleMs: 'Notis Perlindungan Data Peribadi PDPA 2010.',
+    deckEn:
+      'Cookie-free public browsing, minimum-access isolation of sensitive records, and transparent consent controls under Malaysia’s PDPA 2010.',
+    deckMs:
+      'Layaran awam tanpa kuki penjejakan, pengasingan rekod sensitif dan kawalan persetujuan telus di bawah PDPA 2010 Malaysia.',
+    metaEn: 'PDPA 2010 · COOKIE-FREE PUBLIC SITE · ROLE-BASED ACCESS',
+    metaMs: 'PDPA 2010 · LAMAN AWAM TANPA KUKI · AKSES BERASASKAN PERANAN',
     nextId: 'home',
   },
   'url-map': {
@@ -173,20 +288,15 @@ const CHAPTER_SPECS: Record<string, ChapterSpec> = {
     eyebrowMs: 'BAB 13 · PEMETAAN URL KANONIKAL',
     titleEn: '212 Legacy URL Migration Ledger.',
     titleMs: 'Lejar Migrasi 212 URL Legasi.',
+    deckEn:
+      'Zero-loss transition audit mapping every legacy alfa.edu.my path to a canonical 200 page, 301 permanent redirect, or 410 retired notice.',
+    deckMs:
+      'Audit peralihan tanpa kehilangan yang memetakan setiap laluan legasi alfa.edu.my ke halaman 200, lencongan 301 atau status 410.',
+    metaEn: '212 MAPPED PATHS · 194 CANONICAL 200 · 13 REDIRECT 301 · 5 GONE 410',
+    metaMs: '212 LALUAN DIPETAKAN · 194 HALAMAN 200 · 13 LENCONGAN 301 · 5 GONE 410',
     nextId: 'home',
   },
 };
-
-const QUICK_RIBBON = [
-  { id: 'home', num: '00', en: 'Cover', ms: 'Kulit' },
-  { id: 'programmes', num: '01', en: 'Programmes', ms: 'Program' },
-  { id: 'schools', num: '02', en: 'Schools', ms: 'Sekolah' },
-  { id: 'admissions', num: '03', en: 'Admissions', ms: 'Kemasukan' },
-  { id: 'fees', num: '04', en: 'Fees', ms: 'Yuran' },
-  { id: 'news', num: '05', en: 'News', ms: 'Berita' },
-  { id: 'about', num: '06', en: 'About', ms: 'Mengenai' },
-  { id: 'contact', num: '11', en: 'Contact', ms: 'Hubungi' },
-];
 
 export function BrandbookChapterLayout({
   page,
@@ -216,6 +326,10 @@ export function BrandbookChapterLayout({
     eyebrowMs: 'BUKU JENAMA AUC ONE',
     titleEn: 'ALFA University College.',
     titleMs: 'Kolej Universiti ALFA.',
+    deckEn: 'Standalone specialist university college at Lot 13, Persiaran Kewajipan, USJ 1, Subang Jaya.',
+    deckMs: 'Kolej universiti khusus di Lot 13, Persiaran Kewajipan, USJ 1, Subang Jaya.',
+    metaEn: 'ALFA UNIVERSITY COLLEGE · DKU047(B)',
+    metaMs: 'KOLEJ UNIVERSITI ALFA · DKU047(B)',
     nextId: 'home',
   };
 
@@ -223,43 +337,65 @@ export function BrandbookChapterLayout({
     BRANDBOOK_CHAPTERS.find((c) => c.id === spec.nextId) ?? BRANDBOOK_CHAPTERS[0];
 
   const bodyPolarity = resolvedTheme === 'dark' ? 'dark' : 'light';
+  const ribbonRef = React.useRef<HTMLElement | null>(null);
+
+  React.useEffect(() => {
+    const nav = ribbonRef.current;
+    if (!nav) return;
+    const activeEl = nav.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!activeEl) return;
+    const targetLeft = Math.max(
+      0,
+      activeEl.offsetLeft - Math.round((nav.clientWidth - activeEl.offsetWidth) / 2)
+    );
+    nav.scrollTo({ left: targetLeft, behavior: 'auto' });
+  }, [page]);
 
   return (
-    <div className="bb-chapter-shell">
+    <div className="bb-root bb-chapter-shell">
+      {/* Native CSS Scroll-Driven crimson reading depth rail */}
+      <div className="alfa-css-scroll-rail" aria-hidden="true" />
+
+      {/* Persistent Fixed Architectural A-Logo Drafting Field across all chapters */}
+      <AlfaArchitecturalField polarity={bodyPolarity} className="alfa-arch-canvas--fixed" />
+
       {/* =====================================================================
-          SPREAD A — ARCHITECTURAL CHAPTER OPENER FOLIO (Theme-Adaptive)
+          SPREAD A — ARCHITECTURAL CHAPTER FOLIO OPENER (Theme-Adaptive)
          ===================================================================== */}
       <section
-        className="bb-chapter-cover"
+        className={`bb-chapter-cover ${spec.isDetail ? 'bb-chapter-cover--compact' : ''}`}
         data-bb-theme={bodyPolarity}
         aria-label={lang === 'ms' ? spec.eyebrowMs : spec.eyebrowEn}
       >
-        <div className="bb-hero-gridlines" aria-hidden="true" />
         <div className="relative z-10 mx-auto w-full max-w-[1280px]">
-          {/* Minimal 1px Chapter Ribbon (replaces traditional bulky navbar) */}
+          {/* Complete 14-Chapter Architectural Atlas Ribbon (00–13) */}
           <nav
+            ref={ribbonRef}
             aria-label="Chapter quick index"
-            className="mb-10 flex items-center gap-1 overflow-x-auto border-y border-[var(--border-subtle)] py-2.5 scrollbar-none"
+            className="bb-chapter-ribbon mb-7 flex items-center gap-1 overflow-x-auto border-y border-[var(--border-subtle)] py-2 pr-8 scrollbar-none"
           >
-            {QUICK_RIBBON.map((item) => {
+            {BRANDBOOK_CHAPTERS.map((item) => {
               const active =
                 page === item.id ||
                 (item.id === 'programmes' && (page === 'programme' || page === 'search')) ||
                 (item.id === 'schools' && page === 'school') ||
-                (item.id === 'news' && page === 'article');
+                (item.id === 'news' && page === 'article') ||
+                (item.id === 'design-system' && page === 'foundations') ||
+                (item.id === 'accessibility' && (page === 'url-map' || page === 'privacy'));
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => onNavigatePage(item.id)}
                   onMouseEnter={item.id === 'programmes' ? onPrefetchProgrammes : undefined}
-                  className={`shrink-0 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`bb-chapter-ribbon-link shrink-0 whitespace-nowrap px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.13em] transition-colors cursor-pointer ${
                     active
                       ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  <span className="opacity-55 mr-1.5">{item.num}</span>
+                  <span className="mr-1.5 opacity-60">{item.index}</span>
                   <span>{lang === 'ms' ? item.ms : item.en}</span>
                 </button>
               );
@@ -267,12 +403,24 @@ export function BrandbookChapterLayout({
           </nav>
 
           <div className="bb-chapter-cover-inner">
-            <div>
+            <div className="min-w-0">
               <p className="bb-micro text-[var(--accent)]">
                 {lang === 'ms' ? spec.eyebrowMs : spec.eyebrowEn}
               </p>
-              <p className="bb-serif mt-3 max-w-3xl text-3xl sm:text-5xl lg:text-[56px] leading-[0.98] tracking-[-0.035em] text-[var(--text-primary)]">
-                {lang === 'ms' ? spec.titleMs : spec.titleEn}
+              {spec.isDetail ? (
+                <p className="bb-serif mt-2.5 max-w-3xl text-2xl sm:text-4xl leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]">
+                  {lang === 'ms' ? spec.titleMs : spec.titleEn}
+                </p>
+              ) : (
+                <h1 className="bb-serif mt-3 max-w-4xl text-3xl sm:text-5xl lg:text-[58px] leading-[0.97] tracking-[-0.035em] text-[var(--text-primary)] [text-wrap:balance]">
+                  {lang === 'ms' ? spec.titleMs : spec.titleEn}
+                </h1>
+              )}
+              <p className="mt-3.5 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                {lang === 'ms' ? spec.deckMs : spec.deckEn}
+              </p>
+              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                {lang === 'ms' ? spec.metaMs : spec.metaEn}
               </p>
             </div>
             <span className="bb-chapter-giant-num" aria-hidden="true">
@@ -283,7 +431,7 @@ export function BrandbookChapterLayout({
       </section>
 
       {/* =====================================================================
-          SPREAD B — CHAPTER EDITORIAL BODY (Flips to Light Paper or Dark Graphite)
+          SPREAD B — CHAPTER EDITORIAL BODY (Translucent over fixed A-logo field)
          ===================================================================== */}
       <main
         id="main-content"
@@ -298,7 +446,7 @@ export function BrandbookChapterLayout({
           SPREAD C — SOLID CRIMSON NEXT-CHAPTER TURN SPREAD (Polarity Flip!)
          ===================================================================== */}
       <section
-        className="bb-surface-accent border-t border-white/15 px-6 py-14 sm:py-20"
+        className="relative z-[2] bb-surface-accent border-t border-white/15 px-6 py-14 sm:py-20"
         data-theme="accent"
         data-bb-theme="accent"
         aria-label="Next chapter transition"
@@ -399,7 +547,8 @@ export function BrandbookChapterLayout({
                   <li><button type="button" onClick={() => onOpenPortal('S01')} className="hover:text-[var(--text-primary)] cursor-pointer">Student &amp; Staff (11 Roles)</button></li>
                   <li><button type="button" onClick={() => onNavigatePage('agents')} className="hover:text-[var(--text-primary)] cursor-pointer">10 · Authorised Agents</button></li>
                   <li><button type="button" onClick={() => onNavigatePage('design-system')} className="hover:text-[var(--text-primary)] cursor-pointer">12 · Design System Spec</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('privacy')} className="hover:text-[var(--text-primary)] cursor-pointer">PDPA 2010 · {t.subNav.urlMap}</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('url-map')} className="hover:text-[var(--text-primary)] cursor-pointer">13 · {t.subNav.urlMap}</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('privacy')} className="hover:text-[var(--text-primary)] cursor-pointer">PDPA 2010 Privacy Notice</button></li>
                 </ul>
               </div>
             </div>
