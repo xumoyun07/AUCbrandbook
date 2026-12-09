@@ -222,18 +222,16 @@ export function BrandbookChapterLayout({
   const nextChapter =
     BRANDBOOK_CHAPTERS.find((c) => c.id === spec.nextId) ?? BRANDBOOK_CHAPTERS[0];
 
-  const coverPolarity = resolvedTheme === 'dark' ? 'dark' : 'light';
+  const bodyPolarity = resolvedTheme === 'dark' ? 'dark' : 'light';
 
   return (
     <div className="bb-chapter-shell">
       {/* =====================================================================
-          SPREAD A — ARCHITECTURAL CHAPTER OPENER FOLIO
+          SPREAD A — ARCHITECTURAL CHAPTER OPENER FOLIO (Theme-Adaptive)
          ===================================================================== */}
       <section
-        className={`bb-chapter-cover ${
-          resolvedTheme === 'dark' ? 'bg-[#171615]' : 'bg-[#EAE6DF]'
-        }`}
-        data-bb-theme={coverPolarity}
+        className="bb-chapter-cover"
+        data-bb-theme={bodyPolarity}
         aria-label={lang === 'ms' ? spec.eyebrowMs : spec.eyebrowEn}
       >
         <div className="bb-hero-gridlines" aria-hidden="true" />
@@ -285,12 +283,13 @@ export function BrandbookChapterLayout({
       </section>
 
       {/* =====================================================================
-          SPREAD B — CHAPTER EDITORIAL BODY (Light Paper or Dark Graphite)
+          SPREAD B — CHAPTER EDITORIAL BODY (Flips to Light Paper or Dark Graphite)
          ===================================================================== */}
       <main
         id="main-content"
         className="bb-chapter-body"
-        data-bb-theme={coverPolarity}
+        data-theme={bodyPolarity}
+        data-bb-theme={bodyPolarity}
       >
         {children}
       </main>
@@ -300,6 +299,7 @@ export function BrandbookChapterLayout({
          ===================================================================== */}
       <section
         className="bb-surface-accent border-t border-white/15 px-6 py-14 sm:py-20"
+        data-theme="accent"
         data-bb-theme="accent"
         aria-label="Next chapter transition"
       >
@@ -340,11 +340,11 @@ export function BrandbookChapterLayout({
       </section>
 
       {/* =====================================================================
-          SPREAD D — ARCHITECTURAL BOOK COLOPHON (Dark Charcoal #141312)
+          SPREAD D — ARCHITECTURAL BOOK COLOPHON (Theme-Adaptive)
          ===================================================================== */}
       <footer
         className="bb-chapter-next pb-16"
-        data-bb-theme="dark"
+        data-bb-theme={bodyPolarity}
       >
         <div className="bb-chapter-next-inner">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
@@ -352,60 +352,60 @@ export function BrandbookChapterLayout({
               <div className="inline-flex items-center gap-3">
                 <AlfaDeltaMark variant="faceted" className="h-7 w-auto" />
                 <div>
-                  <p className="bb-micro text-[var(--bb-contrast)]">ALFA UNIVERSITY COLLEGE</p>
-                  <p className="bb-micro opacity-55">
+                  <p className="bb-micro text-[var(--text-primary)]">ALFA UNIVERSITY COLLEGE</p>
+                  <p className="bb-micro text-[var(--text-secondary)]">
                     {INSTITUTION_PROFILE.motto} · {INSTITUTION_PROFILE.tagline}
                   </p>
                 </div>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-[rgba(245,241,234,0.68)] max-w-sm">
+              <p className="mt-4 text-xs leading-relaxed text-[var(--text-secondary)] max-w-sm">
                 {INSTITUTION_PROFILE.address}
               </p>
-              <p className="mt-2 font-mono text-[11px] text-[rgba(245,241,234,0.68)]">
+              <p className="mt-2 font-mono text-[11px] text-[var(--text-secondary)]">
                 TEL {INSTITUTION_PROFILE.tel} · {INSTITUTION_PROFILE.email}
               </p>
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[rgba(245,241,234,0.5)]">
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-secondary)] opacity-80">
                 {INSTITUTION_PROFILE.iptsRef} · DKU047(B) · MQA &amp; ISO 9001
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:col-span-7">
               <div>
-                <p className="bb-micro mb-3 text-[#F06A7E]">ACADEMIC</p>
-                <ul className="space-y-2 text-xs text-[rgba(245,241,234,0.74)]">
-                  <li><button type="button" onClick={() => onNavigatePage('programmes')} className="hover:text-white cursor-pointer">01 · All 62 Programmes</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('schools')} className="hover:text-white cursor-pointer">02 · 8 Specialist Schools</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('admissions')} className="hover:text-white cursor-pointer">03 · Admissions &amp; EMGS</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('fees')} className="hover:text-white cursor-pointer">04 · Fees &amp; Billplz</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('language-centre')} className="hover:text-white cursor-pointer">09 · PILC Language Centre</button></li>
+                <p className="bb-micro mb-3 text-[var(--accent)]">ACADEMIC</p>
+                <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
+                  <li><button type="button" onClick={() => onNavigatePage('programmes')} className="hover:text-[var(--text-primary)] cursor-pointer">01 · All 62 Programmes</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('schools')} className="hover:text-[var(--text-primary)] cursor-pointer">02 · 8 Specialist Schools</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('admissions')} className="hover:text-[var(--text-primary)] cursor-pointer">03 · Admissions &amp; EMGS</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('fees')} className="hover:text-[var(--text-primary)] cursor-pointer">04 · Fees &amp; Billplz</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('language-centre')} className="hover:text-[var(--text-primary)] cursor-pointer">09 · PILC Language Centre</button></li>
                 </ul>
               </div>
 
               <div>
-                <p className="bb-micro mb-3 text-[#F06A7E]">INSTITUTION</p>
-                <ul className="space-y-2 text-xs text-[rgba(245,241,234,0.74)]">
-                  <li><button type="button" onClick={() => onNavigatePage('news')} className="hover:text-white cursor-pointer">05 · Campus Dispatches</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('about')} className="hover:text-white cursor-pointer">06 · Heritage &amp; Governance</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('research')} className="hover:text-white cursor-pointer">07 · Research Hub (RMC)</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('campus-life')} className="hover:text-white cursor-pointer">08 · Campus Life · USJ 1</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('contact')} className="hover:text-white cursor-pointer">11 · Contact &amp; Map</button></li>
+                <p className="bb-micro mb-3 text-[var(--accent)]">INSTITUTION</p>
+                <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
+                  <li><button type="button" onClick={() => onNavigatePage('news')} className="hover:text-[var(--text-primary)] cursor-pointer">05 · Campus Dispatches</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('about')} className="hover:text-[var(--text-primary)] cursor-pointer">06 · Heritage &amp; Governance</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('research')} className="hover:text-[var(--text-primary)] cursor-pointer">07 · Research Hub (RMC)</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('campus-life')} className="hover:text-[var(--text-primary)] cursor-pointer">08 · Campus Life · USJ 1</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('contact')} className="hover:text-[var(--text-primary)] cursor-pointer">11 · Contact &amp; Map</button></li>
                 </ul>
               </div>
 
               <div>
-                <p className="bb-micro mb-3 text-[#F06A7E]">PLATFORM &amp; SPEC</p>
-                <ul className="space-y-2 text-xs text-[rgba(245,241,234,0.74)]">
-                  <li><button type="button" onClick={() => onOpenPortal('A05')} className="hover:text-white cursor-pointer">Applicant Journey (A05)</button></li>
-                  <li><button type="button" onClick={() => onOpenPortal('S01')} className="hover:text-white cursor-pointer">Student &amp; Staff (11 Roles)</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('agents')} className="hover:text-white cursor-pointer">10 · Authorised Agents</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('design-system')} className="hover:text-white cursor-pointer">12 · Design System Spec</button></li>
-                  <li><button type="button" onClick={() => onNavigatePage('privacy')} className="hover:text-white cursor-pointer">PDPA 2010 · {t.subNav.urlMap}</button></li>
+                <p className="bb-micro mb-3 text-[var(--accent)]">PLATFORM &amp; SPEC</p>
+                <ul className="space-y-2 text-xs text-[var(--text-secondary)]">
+                  <li><button type="button" onClick={() => onOpenPortal('A05')} className="hover:text-[var(--text-primary)] cursor-pointer">Applicant Journey (A05)</button></li>
+                  <li><button type="button" onClick={() => onOpenPortal('S01')} className="hover:text-[var(--text-primary)] cursor-pointer">Student &amp; Staff (11 Roles)</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('agents')} className="hover:text-[var(--text-primary)] cursor-pointer">10 · Authorised Agents</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('design-system')} className="hover:text-[var(--text-primary)] cursor-pointer">12 · Design System Spec</button></li>
+                  <li><button type="button" onClick={() => onNavigatePage('privacy')} className="hover:text-[var(--text-primary)] cursor-pointer">PDPA 2010 · {t.subNav.urlMap}</button></li>
                 </ul>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-white/15 pt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.12em] text-[rgba(245,241,234,0.48)]">
+          <div className="border-t border-[var(--border-subtle)] pt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.12em] text-[var(--text-secondary)]">
             <span>© 2026 ALFA UNIVERSITY COLLEGE · SUBANG JAYA, MALAYSIA</span>
             <span>BILLPLZ HOSTED SETTLEMENT · PDPA 2010 · EN / BM</span>
           </div>

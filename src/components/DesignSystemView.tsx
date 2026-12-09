@@ -285,6 +285,97 @@ export function DesignSystemView({
           Foundations: Colour, Typography, Spacing, Radius, Motion &amp; Contrast
         </h2>
 
+        {/* 1A-0. ALFA BESPOKE ARCHITECTURAL POLARITY & MODERN MOTION STACK */}
+        <div className="mt-6 border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                ALFA Architectural &amp; Motion Engineering · 6-Act Flagship System
+              </p>
+              <h3 className="mt-1 font-serif text-xl text-[var(--text-primary)]">
+                Four Polarity Tokens &amp; Seven Modern Web Motion Technologies
+              </h3>
+            </div>
+            <span className="border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-primary)]">
+              60fps Compositor-First · prefers-reduced-motion
+            </span>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="border border-[var(--border-subtle)] bg-[#141312] p-4 text-[#F5F1EA]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-75">--bg-dark</p>
+              <p className="mt-2 font-serif text-2xl">#141312</p>
+              <p className="mt-1 text-xs opacity-75">Act 01 Living Monolith &amp; Act 04 Studio Reel · Warm Graphite</p>
+            </div>
+            <div className="border border-[var(--border-subtle)] bg-[#F2F0EC] p-4 text-[#141312]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-75">--bg-light</p>
+              <p className="mt-2 font-serif text-2xl">#F2F0EC</p>
+              <p className="mt-1 text-xs opacity-75">Act 02 Craft &amp; R.A.I.S.E. + Act 03 8-School Atlas · Archival Paper</p>
+            </div>
+            <div className="border border-[var(--border-subtle)] bg-[#9E1B32] p-4 text-[#F5F1EA]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-85">--accent-primary</p>
+              <p className="mt-2 font-serif text-2xl">#9E1B32</p>
+              <p className="mt-1 text-xs opacity-85">Act 05 Admissions &amp; EMGS Charter · ALFA Crimson</p>
+            </div>
+            <div className="border border-[var(--border-subtle)] bg-[#F5F1EA] p-4 text-[#141312]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-75">--accent-contrast</p>
+              <p className="mt-2 font-serif text-2xl">#F5F1EA</p>
+              <p className="mt-1 text-xs opacity-75">High-contrast Editorial Paper Ink on Dark &amp; Crimson Surfaces</p>
+            </div>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                01 · Canvas 2D Architectural Prism
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Spring-damped 3D-projected faceted Delta prism &amp; USJ 1 drafting meridians with pointer parallax.
+              </p>
+            </div>
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                02 · Kinetic Variable Font Axes
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Continuous Fraunces <code className="font-mono">opsz · SOFT · WONK · wght</code> interpolation reacting to pointer &amp; scroll.
+              </p>
+            </div>
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                03 · GSAP Flip Spatial Atlas
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                First-Last-Invert-Play shared-layout morphing across all 8 Specialist Schools and discipline filters.
+              </p>
+            </div>
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                04 · GSAP DrawSVG &amp; Clip-Path Aperture
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Scroll-scrubbed vector blueprint stroke drafting paired with geometric aperture studio reveals.
+              </p>
+            </div>
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                05 · Velocity-Skewed ScrollTrigger + Lenis
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Inertial horizontal studio showcase with clamped velocity skew on desktop &amp; native snap on mobile.
+              </p>
+            </div>
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                06 · Native View Transitions &amp; CSS Scroll()
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Off-main-thread <code className="font-mono">animation-timeline: scroll()/view()</code> rails plus <code className="font-mono">startViewTransition</code> chapter cuts.
+              </p>
+            </div>
+          </div>
+        </div>
+
         {/* 1A. COLOUR TOKENS */}
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {(['light', 'dark'] as ResolvedTheme[]).map((themeKey) => (

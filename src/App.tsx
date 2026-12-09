@@ -191,16 +191,22 @@ export default function App({
     { themeChoice: initialThemeChoice, density: initialDensity }
   );
 
-  const [shortlist, setShortlist] = useState<string[]>(() => {
-    const fallback = ['diploma-in-pharmacy', 'bachelor-of-software-engineering-hons'];
-    if (typeof window === 'undefined') return fallback;
+  const [shortlist, setShortlist] = useState<string[]>([
+    'diploma-in-pharmacy',
+    'bachelor-of-software-engineering-hons',
+  ]);
+
+  useEffect(() => {
     try {
       const saved = window.localStorage.getItem('auc_one_shortlist');
-      return saved ? JSON.parse(saved) : fallback;
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setShortlist(parsed);
+      }
     } catch {
-      return fallback;
+      // keep default shortlist
     }
-  });
+  }, []);
 
   const [cmdOpen, setCmdOpen] = useState(false);
   const [indexMenuOpen, setIndexMenuOpen] = useState(false);
@@ -328,17 +334,32 @@ export default function App({
 
   const navigatePublic = (nextPage: string, nextSlug?: string, nextTab?: string) => {
     const resolvedPage = nextPage === 'foundations' ? 'design-system' : nextPage;
-    setMode('public');
-    setPage(resolvedPage);
-    setSlug(nextSlug);
-    setTab(nextTab);
-    setIndexMenuOpen(false);
-    if (typeof window !== 'undefined') {
-      const targetPath = buildPublicPath(resolvedPage, nextSlug, nextTab);
-      const base = withBase(lang === 'ms' ? '/ms' : '/en');
-      window.history.replaceState({}, '', base + (targetPath === '/' ? '' : targetPath));
+    const commitNavigation = () => {
+      setMode('public');
+      setPage(resolvedPage);
+      setSlug(nextSlug);
+      setTab(nextTab);
+      setIndexMenuOpen(false);
+      if (typeof window !== 'undefined') {
+        const targetPath = buildPublicPath(resolvedPage, nextSlug, nextTab);
+        const base = withBase(lang === 'ms' ? '/ms' : '/en');
+        window.history.replaceState({}, '', base + (targetPath === '/' ? '' : targetPath));
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const doc = typeof document !== 'undefined'
+      ? (document as Document & { startViewTransition?: (cb: () => void) => unknown })
+      : null;
+
+    if (doc && typeof doc.startViewTransition === 'function' && !reducedMotion) {
+      doc.startViewTransition(commitNavigation);
+    } else {
+      commitNavigation();
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const openPortal = (targetScreen = 'A02', targetRole?: RoleId, progSlug?: string) => {

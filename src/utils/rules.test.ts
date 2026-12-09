@@ -717,5 +717,82 @@ test('localised paths keep a single prefix and resolve to the same canonical rou
   assert.equal(prefixed.lang, 'ms');
 });
 
+test('ALFA bespoke 6-Act flagship architecture, modern motion stack, and polarity chrome invariants', () => {
+  const rootDir = process.cwd();
+  const brandbookCss = fs.readFileSync(
+    path.join(rootDir, 'src/components/brandbook/brandbook.css'),
+    'utf8'
+  );
+  const brandbookHome = fs.readFileSync(
+    path.join(rootDir, 'src/components/brandbook/BrandbookHome.tsx'),
+    'utf8'
+  );
+  const brandbookChrome = fs.readFileSync(
+    path.join(rootDir, 'src/components/brandbook/BrandbookChrome.tsx'),
+    'utf8'
+  );
+  const schoolsFlip = fs.readFileSync(
+    path.join(rootDir, 'src/components/brandbook/AlfaSchoolsFlipExplorer.tsx'),
+    'utf8'
+  );
+  const archField = fs.readFileSync(
+    path.join(rootDir, 'src/components/brandbook/AlfaArchitecturalField.tsx'),
+    'utf8'
+  );
+  const appSrc = fs.readFileSync(path.join(rootDir, 'src/App.tsx'), 'utf8');
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
 
+  // 4 Canonical Polarity Tokens
+  for (const token of ['--bg-dark', '--bg-light', '--accent-primary', '--accent-contrast']) {
+    assert.ok(brandbookCss.includes(token), `Missing canonical token ${token} in brandbook.css`);
+  }
 
+  // 6 Bespoke ALFA Institutional Acts (no UPRISE clone scene IDs)
+  for (const actId of [
+    'id="act-monolith"',
+    'id="act-craft"',
+    'id="act-schools"',
+    'id="act-studios"',
+    'id="act-admissions"',
+    'id="act-campus"',
+  ]) {
+    assert.ok(brandbookHome.includes(actId), `Missing bespoke act ${actId} in BrandbookHome.tsx`);
+  }
+
+  // Modern Web Motion Stack Invariants
+  assert.ok(
+    indexHtml.includes('opsz,SOFT,WONK,wght'),
+    'index.html must load continuous Fraunces variable axes (opsz, SOFT, WONK, wght)'
+  );
+  assert.ok(
+    brandbookHome.includes('fontVariationSettings'),
+    'Act I must drive continuous kinetic variable-font axis interpolation'
+  );
+  assert.ok(
+    brandbookHome.includes('DrawSVGPlugin') && brandbookHome.includes('drawSVG'),
+    'Act II must use GSAP DrawSVGPlugin for architectural blueprint drafting'
+  );
+  assert.ok(
+    schoolsFlip.includes('Flip.getState') && schoolsFlip.includes('Flip.from'),
+    'Act III must use GSAP Flip shared-layout transitions across the 8 specialist schools'
+  );
+  assert.ok(
+    archField.includes('requestAnimationFrame') && archField.includes('prefers-reduced-motion'),
+    'AlfaArchitecturalField must implement interactive canvas projection with reduced-motion guard'
+  );
+  assert.ok(
+    brandbookCss.includes('animation-timeline: scroll(') &&
+      brandbookCss.includes('animation-timeline: view('),
+    'brandbook.css must include native CSS Scroll-Driven Animations (scroll() and view())'
+  );
+  assert.ok(
+    appSrc.includes('startViewTransition'),
+    'App.tsx must progressively enhance chapter navigation with Native View Transitions API'
+  );
+
+  // Persistent Chrome exposes data-chrome-theme
+  assert.ok(
+    brandbookChrome.includes('data-chrome-theme={topTheme}'),
+    'BrandbookChrome must expose data-chrome-theme for polarity verification'
+  );
+});

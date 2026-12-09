@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
+import { useLenis } from 'lenis/react';
 import type { Language } from '../../data/i18n';
 import type { ResolvedTheme, ThemeChoice } from '../../utils/theme';
 import { AlfaDeltaMark } from './AlfaBrandMarks';
+import './brandbook.css';
 
 export type ChromeTheme = 'dark' | 'light' | 'accent' | 'photo';
 
@@ -13,7 +16,7 @@ export interface BrandbookChapterMeta {
 }
 
 export const BRANDBOOK_CHAPTERS: BrandbookChapterMeta[] = [
-  { id: 'home', index: '00', en: 'Brandbook Cover', ms: 'Kulit Buku Jenama' },
+  { id: 'home', index: '00', en: 'ALFA Flagship', ms: 'Utama ALFA' },
   { id: 'programmes', index: '01', en: 'Programmes (62)', ms: 'Program (62)' },
   { id: 'schools', index: '02', en: 'Specialist Schools (8)', ms: 'Sekolah Khusus (8)' },
   { id: 'admissions', index: '03', en: 'Admissions & EMGS', ms: 'Kemasukan & EMGS' },
@@ -25,19 +28,17 @@ export const BRANDBOOK_CHAPTERS: BrandbookChapterMeta[] = [
   { id: 'language-centre', index: '09', en: 'Language Centre (PILC)', ms: 'Pusat Bahasa (PILC)' },
   { id: 'agents', index: '10', en: 'Authorised Agents', ms: 'Ejen Rasmi' },
   { id: 'contact', index: '11', en: 'Contact & USJ 1 Map', ms: 'Hubungi & Peta USJ 1' },
-  { id: 'design-system', index: '12', en: 'Design System Spec', ms: 'Spesifikasi Sistem Reka' },
+  { id: 'design-system', index: '12', en: 'Design & Motion Spec', ms: 'Sistem Reka & Motion' },
   { id: 'accessibility', index: '13', en: 'WCAG 2.2 & Architecture', ms: 'WCAG 2.2 & Seni Bina' },
 ];
 
 const HOME_SPREADS: Array<{ anchor: string; num: string; en: string; ms: string }> = [
-  { anchor: 'scene-cover', num: 'I', en: 'Cover', ms: 'Kulit' },
-  { anchor: 'scene-mark', num: 'II', en: 'The Mark', ms: 'Tanda' },
-  { anchor: 'scene-safe', num: 'III', en: 'Safe Zone', ms: 'Zon Selamat' },
-  { anchor: 'scene-idea', num: 'IV', en: 'Brand & Human', ms: 'Jenama & Insan' },
-  { anchor: 'scene-type', num: 'V', en: 'Typography', ms: 'Tipografi' },
-  { anchor: 'scene-story', num: 'VI', en: 'Practice', ms: 'Amalan' },
-  { anchor: 'scene-manifest', num: 'VII', en: 'Manifesto', ms: 'Manifesto' },
-  { anchor: 'scene-real', num: 'VIII', en: 'In the World', ms: 'Di Dunia' },
+  { anchor: 'act-monolith', num: '01', en: 'Campus & Vision', ms: 'Kampus & Visi' },
+  { anchor: 'act-craft', num: '02', en: 'Craft & R.A.I.S.E.', ms: 'Warisan & R.A.I.S.E.' },
+  { anchor: 'act-schools', num: '03', en: '8 Specialist Schools', ms: '8 Sekolah Khusus' },
+  { anchor: 'act-studios', num: '04', en: 'Studios & Cohort', ms: 'Studio & Kohort' },
+  { anchor: 'act-admissions', num: '05', en: 'Admissions & News', ms: 'Kemasukan & Berita' },
+  { anchor: 'act-campus', num: '06', en: 'USJ 1 Finale', ms: 'Kampus USJ 1' },
 ];
 
 interface BrandbookChromeProps {
@@ -67,13 +68,14 @@ export function BrandbookChrome({
   onLanguageChange,
   onMenuOpenChange,
 }: BrandbookChromeProps) {
+  const lenis = useLenis();
   const defaultPolarity: ChromeTheme = resolvedTheme === 'dark' ? 'dark' : 'light';
   const [topTheme, setTopTheme] = useState<ChromeTheme>(defaultPolarity);
   const [bottomTheme, setBottomTheme] = useState<ChromeTheme>(defaultPolarity);
   const [chapterDocked, setChapterDocked] = useState(false);
   const [chromePaused, setChromePaused] = useState(false);
-  const [sceneIndex, setSceneIndex] = useState('001');
-  const [sceneLabel, setSceneLabel] = useState('COVER');
+  const [sceneIndex, setSceneIndex] = useState('01');
+  const [sceneLabel, setSceneLabel] = useState('CAMPUS & VISION');
   const [scrollPct, setScrollPct] = useState(0);
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -86,6 +88,14 @@ export function BrandbookChrome({
   useEffect(() => {
     let frame = 0;
     const fallbackTheme: ChromeTheme = resolvedTheme === 'dark' ? 'dark' : 'light';
+
+    const readSectionTheme = (el: HTMLElement | null): ChromeTheme | null => {
+      if (!el) return null;
+      const bb = el.getAttribute('data-bb-theme') as ChromeTheme | null;
+      if (bb) return bb;
+      const dt = el.getAttribute('data-theme') as ChromeTheme | null;
+      return dt || null;
+    };
 
     const update = () => {
       const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-bb-theme]'));
@@ -112,15 +122,12 @@ export function BrandbookChrome({
         }
       }
 
-      const resolvedTop =
-        ((topSection || midSection)?.getAttribute('data-bb-theme') as ChromeTheme) || fallbackTheme;
-      const resolvedBottom =
-        ((bottomSection || midSection)?.getAttribute('data-bb-theme') as ChromeTheme) ||
-        fallbackTheme;
+      const resolvedTop = readSectionTheme(topSection || midSection) || fallbackTheme;
+      const resolvedBottom = readSectionTheme(bottomSection || midSection) || fallbackTheme;
 
       setTopTheme(resolvedTop);
       setBottomTheme(resolvedBottom);
-      setChapterDocked(currentPage !== 'home' && window.scrollY > 36);
+      setChapterDocked(window.scrollY > 24);
 
       const target = midSection || topSection || bottomSection;
       if (target) {
@@ -177,20 +184,34 @@ export function BrandbookChrome({
     onNavigatePage(targetPage);
   };
 
+  const scrollToAnchor = (anchorId: string) => {
+    const el = document.getElementById(anchorId);
+    if (!el) return;
+    if (lenis) {
+      lenis.scrollTo(el, { offset: 0 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const jumpToSpread = (anchorId: string) => {
     setMenuOpen(false);
     if (currentPage !== 'home') {
       onNavigatePage('home');
       window.setTimeout(() => {
-        document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToAnchor(anchorId);
       }, 180);
       return;
     }
-    document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToAnchor(anchorId);
   };
 
   const toggleQuickTheme = () => {
     onChangeTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
+  };
+
+  const toggleQuickLanguage = () => {
+    onLanguageChange(lang === 'en' ? 'ms' : 'en');
   };
 
   const activeChapter =
@@ -209,12 +230,14 @@ export function BrandbookChrome({
     <>
       <div
         className={`bb-chrome ${chromePaused && !open ? 'bb-chrome--paused' : ''}`}
+        data-chrome-theme={topTheme}
       >
-        {/* TOP CORNERS */}
+        {/* TOP CORNERS — Persistent Editorial Frame */}
         <div
-          className={`bb-chrome-top bb-chrome-band--${
-            chapterDocked ? (resolvedTheme === 'dark' ? 'dark' : 'light') : topTheme
-          } ${chapterDocked ? 'bb-chrome-top--docked' : ''}`}
+          className={`bb-chrome-top bb-chrome-band--${topTheme} ${
+            chapterDocked ? 'bb-chrome-top--docked' : ''
+          }`}
+          data-nav-scrolled={chapterDocked ? 'true' : 'false'}
         >
           <button
             type="button"
@@ -231,13 +254,18 @@ export function BrandbookChrome({
 
           <div className="bb-chrome-actions">
             {!isHome && (
-              <button
-                type="button"
-                className="bb-chrome-btn bb-hide-mobile"
-                onClick={() => go('home')}
-              >
-                ← {lang === 'ms' ? 'KULIT' : 'COVER'}
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="bb-chrome-btn bb-hide-mobile"
+                  onClick={() => go('home')}
+                >
+                  ← {lang === 'ms' ? 'KULIT' : 'COVER'}
+                </button>
+                <span className="bb-chrome-sep bb-hide-mobile" aria-hidden="true">
+                  |
+                </span>
+              </>
             )}
             <button
               type="button"
@@ -248,31 +276,63 @@ export function BrandbookChrome({
               <span>{lang === 'ms' ? 'CARIAN' : 'SEARCH'}</span>
               <span className="bb-hide-mobile opacity-60">[⌘K]</span>
             </button>
+            <span className="bb-chrome-sep" aria-hidden="true">
+              |
+            </span>
             <button
               type="button"
               className="bb-chrome-btn"
-              onClick={toggleQuickTheme}
-              aria-label={
-                resolvedTheme === 'dark'
-                  ? 'Switch to Light Archival Edition'
-                  : 'Switch to Dark Cinema Edition'
-              }
-              title={
-                resolvedTheme === 'dark'
-                  ? 'Active: Dark Edition — click for Light Edition'
-                  : 'Active: Light Edition — click for Dark Edition'
-              }
+              onClick={toggleQuickLanguage}
+              aria-label={lang === 'en' ? 'Switch language to Bahasa Melayu' : 'Switch language to English'}
             >
-              <span className="bb-theme-dot" aria-hidden="true" />
-              <span>{resolvedTheme === 'dark' ? 'DARK' : 'LIGHT'}</span>
+              <span>{lang === 'en' ? 'EN / BM' : 'BM / EN'}</span>
             </button>
+            <span className="bb-chrome-sep" aria-hidden="true">
+              |
+            </span>
             <button
               type="button"
-              className="bb-chrome-btn bb-chrome-btn--solid"
+              className="bb-chrome-btn bb-chrome-btn--theme"
+              onClick={toggleQuickTheme}
+              data-testid="theme-toggle-btn"
+              aria-pressed={resolvedTheme === 'dark'}
+              aria-label={
+                resolvedTheme === 'dark'
+                  ? lang === 'ms'
+                    ? 'Tukar ke tema cerah'
+                    : 'Switch to light theme'
+                  : lang === 'ms'
+                    ? 'Tukar ke tema gelap'
+                    : 'Switch to dark theme'
+              }
+              title={resolvedTheme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'}
+            >
+              {resolvedTheme === 'dark' ? (
+                <Sun className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              ) : (
+                <Moon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              )}
+              <span>
+                {resolvedTheme === 'dark'
+                  ? lang === 'ms'
+                    ? 'GELAP'
+                    : 'DARK'
+                  : lang === 'ms'
+                    ? 'CERAH'
+                    : 'LIGHT'}
+              </span>
+            </button>
+            <span className="bb-chrome-sep" aria-hidden="true">
+              |
+            </span>
+            <button
+              type="button"
+              className="bb-chrome-btn bb-chrome-btn--index"
               onClick={() => setMenuOpen(true)}
               aria-expanded={open}
             >
-              {lang === 'ms' ? 'INDEKS' : 'INDEX'}
+              <span>{lang === 'ms' ? 'INDEKS' : 'INDEX'}</span>
+              <span className="bb-hide-mobile opacity-65">[00—13]</span>
             </button>
           </div>
         </div>
@@ -281,7 +341,7 @@ export function BrandbookChrome({
         <div className={`bb-chrome-bottom bb-chrome-band--${bottomTheme}`}>
           <span className="bb-micro bb-chrome-caption">
             {isHome
-              ? `AUC ONE BRANDBOOK · ${sceneLabel}`
+              ? `ALFA UNIVERSITY COLLEGE · ${sceneLabel}`
               : `CH. ${activeChapter.index} · ${(lang === 'ms'
                   ? activeChapter.ms
                   : activeChapter.en
@@ -289,7 +349,7 @@ export function BrandbookChrome({
           </span>
           <span className="bb-micro bb-chrome-progress">
             {isHome
-              ? `${sceneIndex} / 008`
+              ? `ACT ${sceneIndex} / 06`
               : `CH. ${activeChapter.index} / 13 · ${String(scrollPct).padStart(3, '0')}%`}
           </span>
         </div>
@@ -329,19 +389,19 @@ export function BrandbookChrome({
                   {lang === 'ms' ? 'EDISI 2026 · USJ 1, SUBANG JAYA' : 'EDITION 2026 · USJ 1, SUBANG JAYA'}
                 </p>
                 <p className="bb-menu-title">
-                  The
-                  <br />
                   ALFA
                   <br />
-                  Book.
+                  USJ 1
+                  <br />
+                  Atlas.
                 </p>
                 <p className="bb-micro mt-4 opacity-65">
                   A LEADER FOR ALL · INSPIRE · INNOVATE · IMPACT
                 </p>
 
-                <div className="mt-8 border-t border-white/15 pt-5">
-                  <p className="bb-micro mb-3 opacity-55">
-                    {lang === 'ms' ? '8 BABAK KULIT UTAMA' : 'COVER SEQUENCE (01 — 08)'}
+                <div className="mt-8 border-t border-[var(--border-subtle)] pt-5">
+                  <p className="bb-micro mb-3 opacity-65">
+                    {lang === 'ms' ? '6 BABAK PENGALAMAN UTAMA' : '6-ACT FLAGSHIP SEQUENCE (01 — 06)'}
                   </p>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                     {HOME_SPREADS.map((sp) => (
@@ -351,7 +411,7 @@ export function BrandbookChrome({
                         onClick={() => jumpToSpread(sp.anchor)}
                         className="bb-spread-jump"
                       >
-                        <span className="font-mono text-[10px] opacity-50">{sp.num}</span>
+                        <span className="font-mono text-[10px] opacity-60">{sp.num}</span>
                         <span>{lang === 'ms' ? sp.ms : sp.en}</span>
                       </button>
                     ))}
@@ -359,9 +419,9 @@ export function BrandbookChrome({
                 </div>
               </div>
 
-              <div className="mt-8 space-y-4 border-t border-white/15 pt-5">
+              <div className="mt-8 space-y-4 border-t border-[var(--border-subtle)] pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="bb-micro opacity-55">
+                  <span className="bb-micro opacity-65">
                     {lang === 'ms' ? 'BAHASA / LANGUAGE' : 'LANGUAGE'}
                   </span>
                   <div className="bb-segmented" role="group" aria-label="Language">
@@ -383,10 +443,10 @@ export function BrandbookChrome({
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="bb-micro opacity-55">
-                    {lang === 'ms' ? 'POLARITI TEMA' : 'EDITION POLARITY'}
+                  <span className="bb-micro opacity-65">
+                    {lang === 'ms' ? 'TEMA / THEME' : 'THEME'}
                   </span>
-                  <div className="bb-segmented" role="group" aria-label="Edition theme">
+                  <div className="bb-segmented" role="group" aria-label="Theme">
                     {(['light', 'dark', 'system'] as const).map((choice) => (
                       <button
                         key={choice}
@@ -404,7 +464,7 @@ export function BrandbookChrome({
 
             {/* Right Column: All Institutional Chapters + Direct Actions */}
             <div className="bb-menu-right">
-              <p className="bb-micro mb-3 opacity-55">
+              <p className="bb-micro mb-3 opacity-65">
                 {lang === 'ms' ? 'BAB INSTITUSI (00 — 13)' : 'INSTITUTIONAL CHAPTERS (00 — 13)'}
               </p>
               <nav className="bb-menu-nav" aria-label="Institutional chapters">
@@ -437,7 +497,7 @@ export function BrandbookChrome({
                 </button>
                 <button
                   type="button"
-                  className="bb-apply bb-apply--ghost"
+                  className="bb-apply bb-apply--ghost-theme"
                   onClick={() => {
                     setMenuOpen(false);
                     onOpenPortal();
@@ -447,7 +507,7 @@ export function BrandbookChrome({
                 </button>
                 <button
                   type="button"
-                  className="bb-apply bb-apply--ghost"
+                  className="bb-apply bb-apply--ghost-theme"
                   onClick={() => {
                     setMenuOpen(false);
                     onNavigatePage('url-map');
